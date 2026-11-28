@@ -11,6 +11,10 @@
     {
       "id": "zenless_craft_zero:shatter",
       "required": false
+    },
+    {
+      "id": "zenless_craft_zero:disorder",
+      "required": false
     }
   ]
 }
