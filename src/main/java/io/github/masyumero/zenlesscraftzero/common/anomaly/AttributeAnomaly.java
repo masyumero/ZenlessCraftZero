@@ -8,6 +8,8 @@ import lombok.Getter;
 
 @Getter
 public enum AttributeAnomaly implements IAttributeAnomaly {
+    NONE("none", null, null, 0xffffff, true),
+    DISORDER("disorder", ZCZLang.ANOMALY_DISORDER, DisorderAttribute.INSTANCE, 0xffffff, true),
     PHYSICAL("physical", ZCZLang.ANOMALY_PHYSICAL, PhysicalAttribute.INSTANCE, 0xEDCC2C),
     FIRE("fire", ZCZLang.ANOMALY_FIRE, FireAttribute.INSTANCE, 0xFF5623),
     ICE("ice", ZCZLang.ANOMALY_ICE, IceAttribute.INSTANCE, 0x95EAE9);
@@ -16,12 +18,18 @@ public enum AttributeAnomaly implements IAttributeAnomaly {
     private final ILangEntry langEntry;
     private final IAttributeEffect attributeEffect;
     private final int color;
+    private final boolean special;
 
     AttributeAnomaly(String id, ILangEntry langEntry, IAttributeEffect attributeEffect, int color) {
+        this(id, langEntry, attributeEffect, color, false);
+    }
+
+    AttributeAnomaly(String id, ILangEntry langEntry, IAttributeEffect attributeEffect, int color, boolean special) {
         this.id = id;
         this.langEntry = langEntry;
         this.attributeEffect = attributeEffect;
         this.color = color;
+        this.special = special;
     }
 
     public static AttributeAnomaly getFromId(String id) {

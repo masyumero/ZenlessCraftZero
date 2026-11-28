@@ -29,18 +29,22 @@ public class ZCZAttributes {
     public static final RegistryObject<Attribute> ANOMALY_MASTERY = ATTRIBUTE.register("anomaly_mastery",
             () -> new RangedAttribute(ZCZLang.ATTRIBUTE_ANOMALY_MASTERY.getTranslationKey(), 100, 0, 100000));
     public static final RegistryObject<Attribute> ANOMALY_RESISTANCE = ATTRIBUTE.register("anomaly_resistance",
-            () -> new PercentBasedAttribute(ZCZLang.ATTRIBUTE_ANOMALY_RESISTANCE.getTranslationKey(), 0, 0, 100));
+            () -> new RangedAttribute(ZCZLang.ATTRIBUTE_ANOMALY_RESISTANCE.getTranslationKey(), 0, 0, 1000));
     public static final RegistryObject<Attribute> CRIT_RATE = ATTRIBUTE.register("crit_rate",
-            () -> new PercentBasedAttribute(ZCZLang.ATTRIBUTE_CRIT_RATE.getTranslationKey(), 0.2, 0, Double.MAX_VALUE));
+            () -> new RangedAttribute(ZCZLang.ATTRIBUTE_CRIT_RATE.getTranslationKey(), 0.2, 0, Double.MAX_VALUE));
     public static final RegistryObject<Attribute> CRIT_DAMAGE = ATTRIBUTE.register("crit_damage",
-            () -> new PercentBasedAttribute(ZCZLang.ATTRIBUTE_CRIT_DAMAGE.getTranslationKey(), 0.5, 0, Double.MAX_VALUE));
+            () -> new RangedAttribute(ZCZLang.ATTRIBUTE_CRIT_DAMAGE.getTranslationKey(), 0.5, 0, Double.MAX_VALUE));
+    public static final RegistryObject<Attribute> PEN = ATTRIBUTE.register("pen",
+            () -> new RangedAttribute(ZCZLang.ATTRIBUTE_PEN.getTranslationKey(), 0.0, 0, Double.MAX_VALUE));
+    public static final RegistryObject<Attribute> PEN_RATIO = ATTRIBUTE.register("pen_ratio",
+            () -> new RangedAttribute(ZCZLang.ATTRIBUTE_PEN_RATIO.getTranslationKey(), 0.0, 0, Double.MAX_VALUE));
 
     static {
         registerAttributeDMGBonus(AttributeAnomaly.PHYSICAL, ZCZLang.ATTRIBUTE_PHYSICAL_DMG_BONUS);
         registerAttributeDMGBonus(AttributeAnomaly.FIRE, ZCZLang.ATTRIBUTE_FIRE_DMG_BONUS);
         registerAttributeDMGBonus(AttributeAnomaly.ICE, ZCZLang.ATTRIBUTE_ICE_DMG_BONUS);
 
-        NORMAL_ATTRIBUTES.addAll(Set.of(ANOMALY_PROFICIENCY, ANOMALY_MASTERY, ANOMALY_RESISTANCE, CRIT_RATE, CRIT_DAMAGE));
+        NORMAL_ATTRIBUTES.addAll(Set.of(ANOMALY_PROFICIENCY, ANOMALY_MASTERY, ANOMALY_RESISTANCE, CRIT_RATE, CRIT_DAMAGE, PEN, PEN_RATIO));
         NORMAL_ATTRIBUTES.addAll(ATTRIBUTE_DMG_BONUS.values());
     }
 

@@ -41,9 +41,10 @@ public class ZCZLangProvider extends BaseLangProvider {
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.PHYSICAL), "Physical DMG Bonus", "物理属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.FIRE), "Fire DMG Bonus", "炎属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ICE), "Ice DMG Bonus", "氷属性ダメージボーナス", "", "");
-
         addAttribute(ZCZAttributes.CRIT_RATE, "CRIT Rate", "会心率", "", "");
         addAttribute(ZCZAttributes.CRIT_DAMAGE, "CRIT DMG", "会心ダメージ", "", "");
+        addAttribute(ZCZAttributes.PEN, "PEN", "貫通値", "", "");
+        addAttribute(ZCZAttributes.PEN_RATIO, "PEN Ratio", "貫通率", "", "");
 
         addENJP(ZCZLang.DISC_STAT_MAIN, "Main Stat: ", "メインステータス: ");
         addENJP(ZCZLang.DISC_STAT_SUB, "Sub-Stats: ", "サブステータス: ");
@@ -68,6 +69,7 @@ public class ZCZLangProvider extends BaseLangProvider {
         addENJP(ZCZItems.CRYSTALLIZED_PLATING_AGENT.get(), "Crystallized Plating Agent", "結晶化助剤");
         addENJP(ZCZItems.ETHER_PLATING_AGENT.get(), "Ether Plating Agent", "エーテル助剤");
 
+        addENJP(ZCZLang.ANOMALY_EFFECT_DISORDER, "Disorder!!", "混沌!!");
         addENJP(ZCZLang.ANOMALY_EFFECT_PHYSICAL, "Assault!!", "強撃!!");
         addENJP(ZCZLang.ANOMALY_PHYSICAL, "Physical", "物理");
         addENJP(ZCZLang.ANOMALY_EFFECT_FIRE, "Burn!!", "熱傷!!");

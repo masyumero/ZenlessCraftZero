@@ -36,7 +36,9 @@ public class ZCZItems {
             }
         }
         for (AttributeAnomaly attributeAnomaly : AttributeAnomaly.values()) {
-            ATTRIBUTES.put(attributeAnomaly, registerAttribute(attributeAnomaly));
+            if (!attributeAnomaly.isSpecial()) {
+                ATTRIBUTES.put(attributeAnomaly, registerAttribute(attributeAnomaly));
+            }
         }
     }
 

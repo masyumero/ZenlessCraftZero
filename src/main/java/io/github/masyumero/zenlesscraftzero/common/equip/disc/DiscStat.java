@@ -1,6 +1,5 @@
 package io.github.masyumero.zenlesscraftzero.common.equip.disc;
 
-import dev.shadowsoffire.attributeslib.api.ALObjects;
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscPartition;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
@@ -25,8 +24,8 @@ public enum DiscStat {
     CRIT_CHANCE("crit_rate", ZCZLang.DISC_STAT_CRIT_RATE, ZCZAttributes.CRIT_RATE, AttributeModifier.Operation.ADDITION, true, DiscPartition.PARTITION_4),
     CRIT_DAMAGE("crit_damage", ZCZLang.DISC_STAT_CRIT_DAMAGE, ZCZAttributes.CRIT_DAMAGE, AttributeModifier.Operation.ADDITION, true, DiscPartition.PARTITION_4),
     ANOMALY_PROFICIENCY("anomaly_proficiency", ZCZLang.DISC_STAT_ANOMALY_PROFICIENCY, ZCZAttributes.ANOMALY_PROFICIENCY, AttributeModifier.Operation.ADDITION, true, DiscPartition.PARTITION_4),
-    PEN_RATIO("pen_ratio", ZCZLang.DISC_STAT_PEN_RATIO, ALObjects.Attributes.ARMOR_PIERCE, AttributeModifier.Operation.MULTIPLY_BASE, false, DiscPartition.PARTITION_5),
-    PEN("pen", ZCZLang.DISC_STAT_PEN, ALObjects.Attributes.ARMOR_PIERCE, AttributeModifier.Operation.ADDITION, true),
+    PEN_RATIO("pen_ratio", ZCZLang.DISC_STAT_PEN_RATIO, ZCZAttributes.PEN_RATIO, AttributeModifier.Operation.MULTIPLY_BASE, false, DiscPartition.PARTITION_5),
+    PEN("pen", ZCZLang.DISC_STAT_PEN, ZCZAttributes.PEN, AttributeModifier.Operation.ADDITION, true),
     PHYSICAL_DMG_BONUS(ZCZLang.DISC_STAT_PHYSICAL_DMG, AttributeAnomaly.PHYSICAL),
     FIRE_DMG_BONUS(ZCZLang.DISC_STAT_FIRE_DMG, AttributeAnomaly.FIRE),
     ICE_DMG_BONUS(ZCZLang.DISC_STAT_ICE_DMG, AttributeAnomaly.ICE),

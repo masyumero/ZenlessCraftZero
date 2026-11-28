@@ -11,6 +11,8 @@ public interface IAttributeEffect {
 
     float getEffectMultiplier();
 
+    float getDisorderMultiplier();
+
     int getDuration();
 
     void setDuration(int duration);
@@ -32,4 +34,8 @@ public interface IAttributeEffect {
     IAttributeEffect getInstance(LivingEntity entity);
 
     IAttributeEffect create();
+
+    default float computeDamage(LivingEntity attacker) { return 0.0f; }
+
+    default float computeDisorderDamage(LivingEntity attacker) { return 0.0f; }
 }

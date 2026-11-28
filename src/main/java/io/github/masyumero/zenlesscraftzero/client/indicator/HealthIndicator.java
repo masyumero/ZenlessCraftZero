@@ -85,8 +85,8 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
     @Override
     protected void add(Entry indicator) {
         for (int i = 0; i < ENTRIES.size(); i++) {
-            if (ENTRIES.get(i).equals(indicator)) {
-                ENTRIES.add(i, indicator);
+            if (ENTRIES.get(i).entityId == indicator.entityId) {
+                ENTRIES.set(i, indicator);
                 return;
             }
         }

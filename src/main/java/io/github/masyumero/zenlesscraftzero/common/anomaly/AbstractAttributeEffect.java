@@ -25,38 +25,49 @@ public abstract class AbstractAttributeEffect implements IAttributeEffect {
                 targetCap.setCooldowns(cooldown);
             }
         }
+        if (getDuration() == 0) {
+            targetCap.setActiveAttribute(null);
+        }
     }
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
-        anomalyTarget.hurt(source, computeDamage(attacker));
-        if (!source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT)) {
-            resetBuildup(attacker, targetCap);
+        setDuration(getDefaultDuration());
+        if (!getAttributeAnomaly().isSpecial()) {
+            targetCap.setActiveAttribute(getAttributeAnomaly());
         }
+        if (!source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT)) {
+            resetAttribute(attacker, targetCap);
+        }
+        targetCap.setCooldowns(Map.of(getAttributeAnomaly(), 3));
     }
 
-    public void resetBuildup(LivingEntity attacker, IAttributeAnomalyCapability targetCap) {
+    public void resetAttribute(LivingEntity attacker, IAttributeAnomalyCapability targetCap) {
         targetCap.setAnomalyBuildup(attacker.getUUID(), getAttributeAnomaly(), 0);
     }
 
-    protected float computeDamage(LivingEntity attacker) {
+    @Override
+    public float computeDamage(LivingEntity attacker) {
         var anomalyProficiency = attacker.getAttribute(ZCZAttributes.ANOMALY_PROFICIENCY.get());
         var dmgBonus = attacker.getAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(getAttributeAnomaly()).get());
         var damage = attacker.getAttribute(Attributes.ATTACK_DAMAGE);
         if (anomalyProficiency != null && dmgBonus != null && damage != null) {
-            return (float) (damage.getValue() * (anomalyProficiency.getValue() / 100) * getEffectMultiplier() * (1 + 1) * dmgBonus.getValue());
+            return (float) (damage.getValue() * (anomalyProficiency.getValue() / 100) * getEffectMultiplier() * (1 + 1) * (1 + dmgBonus.getValue()));
         }
         return 0.0f;
     }
 
-    protected float computeDisorderDamage(LivingEntity attacker) {
+    @Override
+    public float computeDisorderDamage(LivingEntity attacker) {
         var baseDamage = computeDamage(attacker);
-        var duration = getDuration();
-
-        return 0.0f;
+        return baseDamage * getDisorderMultiplier();
     }
 
     protected void reduceDuration() {
-        setDuration(Math.max(getDuration() -1, 0));
+        setDuration(Math.max(getDuration() - 1, 0));
+    }
+
+    protected int getDefaultDuration() {
+        return 10;
     }
 }

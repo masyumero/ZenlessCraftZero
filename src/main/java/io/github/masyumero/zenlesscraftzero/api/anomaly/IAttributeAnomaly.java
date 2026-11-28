@@ -11,4 +11,6 @@ public interface IAttributeAnomaly {
     IAttributeEffect getAttributeEffect();
 
     int getColor();
+
+    boolean isSpecial();
 }

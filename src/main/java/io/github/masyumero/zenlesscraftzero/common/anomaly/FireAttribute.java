@@ -33,6 +33,11 @@ public class FireAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getDisorderMultiplier() {
+        return 4.5f + (10 - (duration >> 1) * 2) * 0.5f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.FIRE;
     }
@@ -48,13 +53,7 @@ public class FireAttribute extends AbstractAttributeEffect {
         if (anomalyTarget.tickCount % 10 == 0) {
             if (duration != 0) {
                 var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
-                super.onAnomalyEffect(attacker, anomalyTarget, targetCap, damageSource);
-                if (duration == 10) {
-                    resetBuildup(attacker, targetCap);
-                    if (anomalyTarget.level() instanceof ServerLevel level) {
-                        ZCZS2CNetwork.sendIndicator(level, anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) getAttributeAnomaly(), anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 0, true, false, Component.translatable(getEffectLang().getTranslationKey())));
-                    }
-                }
+                anomalyTarget.hurt(damageSource, computeDamage(attacker));
                 reduceDuration();
             }
         }
@@ -62,7 +61,10 @@ public class FireAttribute extends AbstractAttributeEffect {
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
-        duration = 10;
+        super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
+        if (anomalyTarget.level() instanceof ServerLevel level) {
+            ZCZS2CNetwork.sendIndicator(level, anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) getAttributeAnomaly(), anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 0, true, false, Component.translatable(getEffectLang().getTranslationKey())));
+        }
     }
 
     @Override
@@ -78,5 +80,10 @@ public class FireAttribute extends AbstractAttributeEffect {
     @Override
     public FireAttribute create() {
         return new FireAttribute();
+    }
+
+    @Override
+    protected int getDefaultDuration() {
+        return 20;
     }
 }

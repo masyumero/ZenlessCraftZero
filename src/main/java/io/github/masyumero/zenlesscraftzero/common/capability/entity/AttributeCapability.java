@@ -9,7 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 @Setter
 public class AttributeCapability implements IAttribute {
 
-    private AttributeAnomaly attributeAnomaly = AttributeAnomaly.PHYSICAL;
+    private AttributeAnomaly attributeAnomaly = AttributeAnomaly.NONE;
 
     @Override
     public CompoundTag serializeNBT() {

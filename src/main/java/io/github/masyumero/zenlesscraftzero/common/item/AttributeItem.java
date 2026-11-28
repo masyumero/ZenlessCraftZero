@@ -30,6 +30,6 @@ public class AttributeItem extends Item implements ICurioItem {
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         LivingEntity entity = slotContext.entity();
 
-        ZCZUtil.getAttribute(entity, attribute -> attribute.setAttributeAnomaly(AttributeAnomaly.PHYSICAL));
+        ZCZUtil.getAttribute(entity, attribute -> attribute.setAttributeAnomaly(AttributeAnomaly.NONE));
     }
 }

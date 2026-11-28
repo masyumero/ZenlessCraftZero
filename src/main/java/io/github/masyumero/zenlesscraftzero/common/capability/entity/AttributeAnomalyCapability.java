@@ -18,6 +18,7 @@ public class AttributeAnomalyCapability implements IAttributeAnomalyCapability {
     private final Table<UUID, IAttributeAnomaly, Integer> anomalyBuildup = HashBasedTable.create();
     private final Map<IAttributeAnomaly, Integer> cooldowns = new HashMap<>();
     private final Map<IAttributeAnomaly, Integer> anomalyLimit = new HashMap<>();
+    private IAttributeAnomaly activeAttribute;
 
     public AttributeAnomalyCapability() {}
 
@@ -98,6 +99,9 @@ public class AttributeAnomalyCapability implements IAttributeAnomalyCapability {
             limitTag.putInt(anomaly.getId(), integer);
         });
         tag.put("anomaly_limit", limitTag);
+        if (activeAttribute != null) {
+            tag.putString("active_attribute", activeAttribute.getId());
+        }
         return tag;
     }
 
@@ -139,5 +143,6 @@ public class AttributeAnomalyCapability implements IAttributeAnomalyCapability {
             });
         }
         this.setAnomalyLimit(anomalyLimit);
+        this.setActiveAttribute(AttributeAnomaly.getFromId(tag.getString("active_attribute")));
     }
 }

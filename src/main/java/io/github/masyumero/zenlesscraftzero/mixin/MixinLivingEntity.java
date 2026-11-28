@@ -1,15 +1,29 @@
 package io.github.masyumero.zenlesscraftzero.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import io.github.masyumero.zenlesscraftzero.api.mixin.IMixinLivingEntity;
 import io.github.masyumero.zenlesscraftzero.common.event.ZCZEvents;
+import io.github.masyumero.zenlesscraftzero.common.registries.ZCZAttributes;
+import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
-public abstract class MixinLivingEntity {
+public abstract class MixinLivingEntity implements IMixinLivingEntity {
+
+    @Shadow
+    public abstract int getArmorValue();
+
+    @Shadow
+    public abstract double getAttributeValue(Attribute attribute);
 
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setHealth(F)V"))
     private void setHealthWarpOperation(LivingEntity entity, float health, Operation<Void> original, DamageSource damageSource) {
@@ -17,5 +31,24 @@ public abstract class MixinLivingEntity {
         var damage = originalHealth - health;
         ZCZEvents.onLivingDamage(entity, damageSource, damage);
         original.call(entity, health);
+    }
+
+    @ModifyExpressionValue(method = "getDamageAfterArmorAbsorb", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterAbsorb(FFF)F"))
+    private float applyPen(float original, @Local(argsOnly = true) DamageSource damageSource, @Local(argsOnly = true) float damageAmount) {
+        float totalArmor = getArmorValue();
+        float toughnessAttribute = (float) getAttributeValue(Attributes.ARMOR_TOUGHNESS);
+        if (damageSource.getDirectEntity() instanceof LivingEntity livingAttacker) {
+            float pen = (float) livingAttacker.getAttributeValue(ZCZAttributes.PEN.get());
+            float penRatio = (float) livingAttacker.getAttributeValue(ZCZAttributes.PEN_RATIO.get());
+            float effectiveArmor = totalArmor * (1.0F - Math.max(0.0F, Math.min(1.0F, penRatio))) - pen;
+            effectiveArmor = Math.max(0.0F, effectiveArmor);
+            return CombatRules.getDamageAfterAbsorb(damageAmount, effectiveArmor, toughnessAttribute);
+        }
+        return original;
+    }
+
+    @Override
+    public boolean zenless_zone_craft$hurt(DamageSource source, float amount) {
+        return false;
     }
 }

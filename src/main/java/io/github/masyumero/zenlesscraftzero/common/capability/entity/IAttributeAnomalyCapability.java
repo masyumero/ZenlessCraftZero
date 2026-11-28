@@ -17,6 +17,10 @@ public interface IAttributeAnomalyCapability extends ICapability {
 
     void addAttribute(UUID uuid, IAttributeAnomaly attributeAnomaly);
 
+    IAttributeAnomaly getActiveAttribute();
+
+    void setActiveAttribute(IAttributeAnomaly attributeAnomaly);
+
     Table<UUID, IAttributeAnomaly, Integer> getAnomalyBuildup();
 
     void setAnomalyBuildup(Table<UUID, IAttributeAnomaly, Integer> buildup);

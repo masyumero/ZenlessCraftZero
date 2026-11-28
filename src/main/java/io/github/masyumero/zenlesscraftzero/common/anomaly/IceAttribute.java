@@ -35,6 +35,11 @@ public class IceAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getDisorderMultiplier() {
+        return 4.5f + (10 - duration) * 0.075f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.ICE;
     }
@@ -64,15 +69,12 @@ public class IceAttribute extends AbstractAttributeEffect {
         super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         if (freezeCount != 0) {
             if (anomalyTarget instanceof Mob targetMob) {
-                targetMob.setNoAi(true);
+                //targetMob.setNoAi(true);
             }
             if (anomalyTarget.tickCount % 20 == 0) {
-                if (freezeCount == 3) {
-                    resetBuildup(attacker, targetCap);
-                }
                 freezeCount = Math.max(freezeCount - 1, 0);
                 if (freezeCount == 0) {
-                    doShatter(attacker, anomalyTarget, targetCap);
+                    doShatter(attacker, anomalyTarget);
                 }
             }
         }
@@ -100,7 +102,7 @@ public class IceAttribute extends AbstractAttributeEffect {
     @Override
     public void onCriticalHit(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         if (freezeCount != 0) {
-            doShatter(attacker, anomalyTarget, targetCap);
+            doShatter(attacker, anomalyTarget);
         }
     }
 
@@ -112,18 +114,18 @@ public class IceAttribute extends AbstractAttributeEffect {
         }}
     }
 
-    private void doShatter(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
+    private void doShatter(LivingEntity attacker, LivingEntity anomalyTarget) {
         if (anomalyTarget instanceof Mob targetMob) {
             targetMob.setNoAi(false);
         }
         var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.SHATTER), attacker);
-        super.onAnomalyEffect(attacker, anomalyTarget, targetCap, damageSource);
+        anomalyTarget.hurt(damageSource, computeDamage(attacker));
         freezeCount = 0;
     }
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
-        duration = 10;
+        super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
         freezeCount = 3;
     }
 }
