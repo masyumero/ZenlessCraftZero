@@ -7,7 +7,6 @@ import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscPartition;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.sets.IDiscBonuses;
-import io.github.masyumero.zenlesscraftzero.api.mixin.IMixinDamageSource;
 import io.github.masyumero.zenlesscraftzero.common.CritRecord;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.DisorderAttribute;
@@ -290,7 +289,6 @@ public class ZCZEvents {
                     if (Math.random() < critRate.getValue()) {
                         event.setAmount((float) (event.getAmount() * (1 + critDamage.getValue())));
                         CritRecord.DAMAGE_SOURCES.add(source);
-                        ((IMixinDamageSource)source).zenless_craft_zero$setCrit(true);
                     }
                 }
             }

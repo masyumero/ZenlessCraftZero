@@ -7,7 +7,6 @@
   "client": [
   ],
   "mixins": [
-    "MixinDamageSource",
     "MixinLivingEntity"
   ],
   "injectors": {
