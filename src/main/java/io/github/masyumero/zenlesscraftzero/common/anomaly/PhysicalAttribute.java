@@ -64,7 +64,7 @@ public class PhysicalAttribute extends AbstractAttributeEffect {
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
-        anomalyTarget.hurt(source, computeDamage(attacker));
+        this.hurt(anomalyTarget, source, computeDamage(attacker));
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
     }
 }

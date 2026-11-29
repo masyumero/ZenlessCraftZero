@@ -10,9 +10,13 @@ public class RankItem extends Item implements IHasRank {
 
     private final Rank rank;
 
-    public RankItem(Rank rank) {
-        super(new Properties());
+    public RankItem(Rank rank, Properties properties) {
+        super(properties);
         this.rank = rank;
+    }
+
+    public RankItem(Rank rank) {
+        this(rank, new Properties());
     }
 
 }

@@ -53,7 +53,7 @@ public class FireAttribute extends AbstractAttributeEffect {
         if (anomalyTarget.tickCount % 10 == 0) {
             if (duration != 0) {
                 var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
-                anomalyTarget.hurt(damageSource, computeDamage(attacker));
+                this.hurt(anomalyTarget, damageSource, computeDamage(attacker));
                 reduceDuration();
             }
         }

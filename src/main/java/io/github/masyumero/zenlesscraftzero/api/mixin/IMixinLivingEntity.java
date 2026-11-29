@@ -1,8 +1,8 @@
 package io.github.masyumero.zenlesscraftzero.api.mixin;
 
-import net.minecraft.world.damagesource.DamageSource;
+import io.github.masyumero.zenlesscraftzero.api.anomaly.AnomalySource;
 
 public interface IMixinLivingEntity {
 
-    boolean zenless_zone_craft$hurt(DamageSource source, float amount);
+    boolean zenless_zone_craft$hurt(AnomalySource source, float amount);
 }

@@ -7,7 +7,6 @@ import io.github.masyumero.zenlesscraftzero.api.equip.Rank;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscPartition;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscRank;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscSetting;
-import io.github.masyumero.zenlesscraftzero.api.item.IHasRank;
 import io.github.masyumero.zenlesscraftzero.common.capability.ZCZCapabilities;
 import io.github.masyumero.zenlesscraftzero.common.capability.item.EquipmentLevel;
 import io.github.masyumero.zenlesscraftzero.common.capability.item.IEquipmentLevel;
@@ -26,7 +25,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -48,7 +46,7 @@ import java.util.Random;
 import java.util.function.Predicate;
 
 @Getter
-public class DiscItem extends Item implements ICurioItem, IHasRank {
+public class DiscItem extends RankItem implements ICurioItem {
 
     private static final Random RANDOM = new Random();
 
@@ -62,7 +60,7 @@ public class DiscItem extends Item implements ICurioItem, IHasRank {
     private final int etherXp = 2000;
 
     public DiscItem(DiscSetting setting) {
-        super(new Properties().stacksTo(1));
+        super(setting.rank().getRank(), new Properties().stacksTo(1));
         this.discSet = setting.set();
         this.discPartition = setting.partition();
         this.discRank = setting.rank();

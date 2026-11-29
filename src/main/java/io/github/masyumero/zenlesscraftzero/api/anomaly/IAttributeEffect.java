@@ -1,6 +1,7 @@
 package io.github.masyumero.zenlesscraftzero.api.anomaly;
 
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
+import io.github.masyumero.zenlesscraftzero.api.mixin.IMixinLivingEntity;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,4 +39,8 @@ public interface IAttributeEffect {
     default float computeDamage(LivingEntity attacker) { return 0.0f; }
 
     default float computeDisorderDamage(LivingEntity attacker) { return 0.0f; }
+
+    default boolean hurt(LivingEntity entity, DamageSource source, float amount) {
+        return ((IMixinLivingEntity) entity).zenless_zone_craft$hurt(new AnomalySource(entity, source, getAttributeAnomaly()), amount);
+    }
 }

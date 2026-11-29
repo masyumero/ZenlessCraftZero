@@ -2,6 +2,7 @@ package io.github.masyumero.zenlesscraftzero.common.event;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.ZenlessCraftZero;
+import io.github.masyumero.zenlesscraftzero.api.anomaly.AnomalySource;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscPartition;
@@ -206,26 +207,23 @@ public class ZCZEvents {
         }, true);
     }
 
-    public static void onLivingDamage(LivingEntity entity, DamageSource source, float amount) {
+    public static void onLivingDamage(AnomalySource anomalySource, float amount) {
+        DamageSource damageSource = anomalySource.source();
+        LivingEntity entity = anomalySource.entity();
+        IAttributeAnomaly attribute = anomalySource.attributeAnomaly();
         Level level = entity.level();
-        boolean isAttributeEffect = source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT);
-        boolean isShatter = source.is(ZCZDamageTypes.SHATTER);
-        boolean isDisorder = source.is(ZCZDamageTypes.DISORDER);
+        boolean isAttributeEffect = damageSource.is(ZCZDamageTypes.ATTRIBUTE_EFFECT) || attribute.isSpecial();
+        boolean isShatter = damageSource.is(ZCZDamageTypes.SHATTER);
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
 
-        ZCZUtil.getAttribute(source.getDirectEntity(), attributeAnomaly -> {
-            var attribute = attributeAnomaly.getAttributeAnomaly();
-            ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new HealthIndicatorPacket(attribute, entity.getId()));
-            if (isShatter) {
-                ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket(attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, true, ((IMixinDamageSource) source).zenless_craft_zero$getCrit(), Component.translatable(ZCZLang.ANOMALY_EFFECT_ICE_SHATTER.getTranslationKey())));
-            } else if (isDisorder) {
-                ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket(attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, true, ((IMixinDamageSource) source).zenless_craft_zero$getCrit(), Component.translatable(ZCZLang.ANOMALY_EFFECT_DISORDER.getTranslationKey())));
-            } else {
-                ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket(attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, isAttributeEffect, ((IMixinDamageSource) source).zenless_craft_zero$getCrit(), Component.translatable(attribute != AttributeAnomaly.NONE ? attribute.getAttributeEffect().getEffectLang().getTranslationKey() : "")));
-            }
-        });
+        ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new HealthIndicatorPacket((AttributeAnomaly) attribute, entity.getId()));
+        if (isShatter) {
+            ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, true, CritRecord.matches(damageSource), Component.translatable(ZCZLang.ANOMALY_EFFECT_ICE_SHATTER.getTranslationKey())));
+        } else {
+            ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, isAttributeEffect, CritRecord.matches(damageSource), Component.translatable(attribute != AttributeAnomaly.NONE ? attribute.getAttributeEffect().getEffectLang().getTranslationKey() : "")));
+        }
     }
 
     @SubscribeEvent
@@ -291,6 +289,7 @@ public class ZCZEvents {
                 if (critRate != null && critDamage != null) {
                     if (Math.random() < critRate.getValue()) {
                         event.setAmount((float) (event.getAmount() * (1 + critDamage.getValue())));
+                        CritRecord.DAMAGE_SOURCES.add(source);
                         ((IMixinDamageSource)source).zenless_craft_zero$setCrit(true);
                     }
                 }

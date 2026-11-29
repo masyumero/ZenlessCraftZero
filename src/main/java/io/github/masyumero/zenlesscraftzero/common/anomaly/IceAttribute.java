@@ -69,7 +69,7 @@ public class IceAttribute extends AbstractAttributeEffect {
         super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         if (freezeCount != 0) {
             if (anomalyTarget instanceof Mob targetMob) {
-                //targetMob.setNoAi(true);
+                targetMob.setNoAi(true);
             }
             if (anomalyTarget.tickCount % 20 == 0) {
                 freezeCount = Math.max(freezeCount - 1, 0);
@@ -119,7 +119,7 @@ public class IceAttribute extends AbstractAttributeEffect {
             targetMob.setNoAi(false);
         }
         var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.SHATTER), attacker);
-        anomalyTarget.hurt(damageSource, computeDamage(attacker));
+        this.hurt(anomalyTarget, damageSource, computeDamage(attacker));
         freezeCount = 0;
     }
 

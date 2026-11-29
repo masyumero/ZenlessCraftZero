@@ -4,7 +4,11 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.mixin.IMixinLivingEntity;
+import io.github.masyumero.zenlesscraftzero.api.anomaly.AnomalySource;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
+import io.github.masyumero.zenlesscraftzero.common.capability.ZCZCapabilities;
 import io.github.masyumero.zenlesscraftzero.common.event.ZCZEvents;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZAttributes;
 import net.minecraft.world.damagesource.CombatRules;
@@ -14,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
@@ -25,11 +30,21 @@ public abstract class MixinLivingEntity implements IMixinLivingEntity {
     @Shadow
     public abstract double getAttributeValue(Attribute attribute);
 
+    @Shadow
+    public abstract boolean hurt(DamageSource source, float amount);
+
+    @Unique
+    private IAttributeAnomaly zenless_zone_craft$currentAttributeAnomaly = AttributeAnomaly.NONE;
+
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setHealth(F)V"))
     private void setHealthWarpOperation(LivingEntity entity, float health, Operation<Void> original, DamageSource damageSource) {
         var originalHealth = entity.getHealth();
         var damage = originalHealth - health;
-        ZCZEvents.onLivingDamage(entity, damageSource, damage);
+        if (zenless_zone_craft$currentAttributeAnomaly == AttributeAnomaly.NONE && damageSource.getDirectEntity() != null) {
+            damageSource.getDirectEntity().getCapability(ZCZCapabilities.ATTRIBUTE).ifPresent(attribute -> zenless_zone_craft$currentAttributeAnomaly = attribute.getAttributeAnomaly());
+        }
+        ZCZEvents.onLivingDamage(new AnomalySource(entity, damageSource, zenless_zone_craft$currentAttributeAnomaly), damage);
+        zenless_zone_craft$currentAttributeAnomaly = AttributeAnomaly.NONE;
         original.call(entity, health);
     }
 
@@ -48,7 +63,8 @@ public abstract class MixinLivingEntity implements IMixinLivingEntity {
     }
 
     @Override
-    public boolean zenless_zone_craft$hurt(DamageSource source, float amount) {
-        return false;
+    public boolean zenless_zone_craft$hurt(AnomalySource source, float amount) {
+        zenless_zone_craft$currentAttributeAnomaly = source.attributeAnomaly();
+        return this.hurt(source.source(), amount);
     }
 }

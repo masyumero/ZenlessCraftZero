@@ -63,7 +63,7 @@ public class DisorderAttribute extends AbstractAttributeEffect {
         var activeAttribute = targetCap.getActiveAttribute();
         var instance = activeAttribute.getAttributeEffect().getInstance(anomalyTarget);
         var disorderDamage = instance.computeDisorderDamage(attacker);
-        var disorder = new DamageSource(anomalyTarget.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.DISORDER), attacker);
-        anomalyTarget.hurt(disorder, disorderDamage);
+        var source = new DamageSource(anomalyTarget.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.DISORDER), attacker);
+        this.hurt(anomalyTarget, source, disorderDamage);
     }
 }
