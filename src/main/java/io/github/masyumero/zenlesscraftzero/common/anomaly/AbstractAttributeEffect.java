@@ -3,8 +3,13 @@ package io.github.masyumero.zenlesscraftzero.common.anomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
+import io.github.masyumero.zenlesscraftzero.common.network.s2c.DamageIndicatorPacket;
+import io.github.masyumero.zenlesscraftzero.common.network.s2c.ZCZS2CNetwork;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZAttributes;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -69,5 +74,21 @@ public abstract class AbstractAttributeEffect implements IAttributeEffect {
 
     protected int getDefaultDuration() {
         return 10;
+    }
+
+    protected void sendEffectMessage(LivingEntity entity) {
+        if (entity.level() instanceof ServerLevel level) {
+            ZCZS2CNetwork.sendIndicator(level, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) getAttributeAnomaly(), entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 0, true, false, Component.translatable(getEffectLang().getTranslationKey())));
+        }
+    }
+
+    protected void durationDamage(LivingEntity attacker, LivingEntity anomalyTarget, int interval) {
+        if (anomalyTarget.tickCount % interval == 0) {
+            if (getDuration() != 0) {
+                var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
+                this.hurt(anomalyTarget, damageSource, computeDamage(attacker));
+                reduceDuration();
+            }
+        }
     }
 }

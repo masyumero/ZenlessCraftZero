@@ -28,7 +28,7 @@ public class PhysicalAttribute extends AbstractAttributeEffect {
 
     @Override
     public float getDisorderMultiplier() {
-        return 4.5f + (10 - duration) * 1.25f;
+        return 4.5f + (10 - duration) * 0.075f;
     }
 
     @Override

@@ -50,21 +50,13 @@ public class FireAttribute extends AbstractAttributeEffect {
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
-        if (anomalyTarget.tickCount % 10 == 0) {
-            if (duration != 0) {
-                var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
-                this.hurt(anomalyTarget, damageSource, computeDamage(attacker));
-                reduceDuration();
-            }
-        }
+        durationDamage(attacker, anomalyTarget, 10);
     }
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
-        if (anomalyTarget.level() instanceof ServerLevel level) {
-            ZCZS2CNetwork.sendIndicator(level, anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) getAttributeAnomaly(), anomalyTarget.getX(), anomalyTarget.getY() + anomalyTarget.getBbHeight(), anomalyTarget.getZ(), 0, true, false, Component.translatable(getEffectLang().getTranslationKey())));
-        }
+        sendEffectMessage(anomalyTarget);
     }
 
     @Override

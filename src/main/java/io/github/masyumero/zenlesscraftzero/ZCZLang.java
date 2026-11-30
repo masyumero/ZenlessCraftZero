@@ -38,6 +38,7 @@ public enum ZCZLang implements ILangEntry {
     ATTRIBUTE_PHYSICAL_DMG_BONUS("attribute", "physical_dmg_bonus"),
     ATTRIBUTE_FIRE_DMG_BONUS("attribute", "fire_dmg_bonus"),
     ATTRIBUTE_ICE_DMG_BONUS("attribute", "ice_dmg_bonus"),
+    ATTRIBUTE_ELECTRIC_DMG_BONUS("attribute", "electric_dmg_bonus"),
 
     ANOMALY_EFFECT_DISORDER("anomaly_effect", "disorder"),
     ANOMALY_DISORDER("anomaly", "disorder"),
@@ -48,6 +49,8 @@ public enum ZCZLang implements ILangEntry {
     ANOMALY_EFFECT_ICE("anomaly_effect", "ice"),
     ANOMALY_EFFECT_ICE_SHATTER("anomaly_effect", "ice_shatter"),
     ANOMALY_ICE("anomaly", "ice"),
+    ANOMALY_ELECTRIC("anomaly", "electric"),
+    ANOMALY_EFFECT_ELECTRIC("anomaly_effect", "electric"),
 
     ASTRAL_VOICE_TWO_PIECE_TOOLTIP("disc", "astral_voice_two_piece_tooltip"),
     ASTRAL_VOICE_FOUR_PIECE_TOOLTIP("disc", "astral_voice_four_piece_tooltip"),

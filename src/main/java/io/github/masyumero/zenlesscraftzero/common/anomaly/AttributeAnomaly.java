@@ -12,7 +12,8 @@ public enum AttributeAnomaly implements IAttributeAnomaly {
     DISORDER("disorder", ZCZLang.ANOMALY_DISORDER, DisorderAttribute.INSTANCE, 0xffffff, true),
     PHYSICAL("physical", ZCZLang.ANOMALY_PHYSICAL, PhysicalAttribute.INSTANCE, 0xEDCC2C),
     FIRE("fire", ZCZLang.ANOMALY_FIRE, FireAttribute.INSTANCE, 0xFF5623),
-    ICE("ice", ZCZLang.ANOMALY_ICE, IceAttribute.INSTANCE, 0x95EAE9);
+    ICE("ice", ZCZLang.ANOMALY_ICE, IceAttribute.INSTANCE, 0x95EAE9),
+    ELECTRIC("electric", ZCZLang.ANOMALY_ELECTRIC, ElectricAttribute.INSTANCE, 0x33B6FE);
 
     private final String id;
     private final ILangEntry langEntry;

@@ -41,6 +41,7 @@ public class ZCZLangProvider extends BaseLangProvider {
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.PHYSICAL), "Physical DMG Bonus", "物理属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.FIRE), "Fire DMG Bonus", "炎属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ICE), "Ice DMG Bonus", "氷属性ダメージボーナス", "", "");
+        addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ELECTRIC), "Electric DMG Bonus", "電気属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.CRIT_RATE, "CRIT Rate", "会心率", "", "");
         addAttribute(ZCZAttributes.CRIT_DAMAGE, "CRIT DMG", "会心ダメージ", "", "");
         addAttribute(ZCZAttributes.PEN, "PEN", "貫通値", "", "");
@@ -77,6 +78,8 @@ public class ZCZLangProvider extends BaseLangProvider {
         addENJP(ZCZLang.ANOMALY_EFFECT_ICE, "Freeze!!", "凍結!!");
         addENJP(ZCZLang.ANOMALY_EFFECT_ICE_SHATTER, "Shatter!!", "砕氷!!");
         addENJP(ZCZLang.ANOMALY_ICE, "Ice", "氷");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ELECTRIC, "Shock!!", "感電!!");
+        addENJP(ZCZLang.ANOMALY_ELECTRIC, "Electric", "電気");
 
         addDisc(DiscSet.ASTRAL_VOICE, "Astral Voice", "静寂のアストラ");
         addDisc(DiscSet.FREEDOM_BLUES, "Freedom Blues", "フリーダム・ブルース");
