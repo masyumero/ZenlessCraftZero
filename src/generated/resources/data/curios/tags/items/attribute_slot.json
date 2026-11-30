@@ -1,7 +1,8 @@
 {
   "values": [
     "zenless_craft_zero:fire",
-    "zenless_craft_zero:physical",
-    "zenless_craft_zero:ice"
+    "zenless_craft_zero:ice",
+    "zenless_craft_zero:electric",
+    "zenless_craft_zero:physical"
   ]
 }
