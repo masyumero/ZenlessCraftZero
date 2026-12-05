@@ -44,6 +44,7 @@ public class ZCZAttributes {
         registerAttributeDMGBonus(AttributeAnomaly.FIRE, ZCZLang.ATTRIBUTE_FIRE_DMG_BONUS);
         registerAttributeDMGBonus(AttributeAnomaly.ICE, ZCZLang.ATTRIBUTE_ICE_DMG_BONUS);
         registerAttributeDMGBonus(AttributeAnomaly.ELECTRIC, ZCZLang.ATTRIBUTE_ELECTRIC_DMG_BONUS);
+        registerAttributeDMGBonus(AttributeAnomaly.ETHER, ZCZLang.ATTRIBUTE_ETHER_DMG_BONUS);
 
         NORMAL_ATTRIBUTES.addAll(Set.of(ANOMALY_PROFICIENCY, ANOMALY_MASTERY, ANOMALY_RESISTANCE, CRIT_RATE, CRIT_DAMAGE, PEN, PEN_RATIO));
         NORMAL_ATTRIBUTES.addAll(ATTRIBUTE_DMG_BONUS.values());

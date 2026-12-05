@@ -9,7 +9,7 @@ import io.github.masyumero.zenlesscraftzero.api.equip.disc.DiscPartition;
 import io.github.masyumero.zenlesscraftzero.api.equip.disc.sets.IDiscBonuses;
 import io.github.masyumero.zenlesscraftzero.common.CritRecord;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
-import io.github.masyumero.zenlesscraftzero.common.anomaly.DisorderAttribute;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.effects.DisorderAttribute;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.AttributeAnomalyProvider;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.AttributeProvider;
 import io.github.masyumero.zenlesscraftzero.common.equip.disc.sets.DiscSet;
@@ -33,6 +33,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -132,13 +134,58 @@ public class ZCZEvents {
                     if (entity instanceof LivingEntity livingEntity) {
                         if (attribute != AttributeAnomaly.NONE) {
                             dispatchAttributeEffect(livingEntity, attribute, instance -> {
-                                instance.onLivingDeath((LivingEntity) event.getSource().getDirectEntity(), livingEntity, attributeAnomaly);
+                                instance.onLivingDeath((LivingEntity) attacker, livingEntity, attributeAnomaly);
                             });
                         }
                     }
                 }
             }
         }, true);
+    }
+
+    @SubscribeEvent
+    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getEntity() instanceof LivingEntity entity) {
+            Level level = entity.level();
+            if (!(level instanceof ServerLevel)) {
+                return;
+            }
+            ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
+                var anomalyLimit = attributeAnomaly.getAnomalyLimit();
+                if (anomalyLimit.isEmpty()) {
+                    for (AttributeAnomaly anomaly : AttributeAnomaly.values()) {
+                        if (!anomaly.isSpecial()) {
+                            var limit = (int) ((30) * entity.getMaxHealth());
+                            if (anomaly.equals(AttributeAnomaly.PHYSICAL)) {
+                                limit = (int) (limit * 1.2);
+                            }
+                            attributeAnomaly.addAnomalyLimit(anomaly, 30);
+                        }
+                    }
+                }
+            }, true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEntityLeaveLevel(EntityLeaveLevelEvent event) {
+        if (event.getEntity() instanceof LivingEntity entity) {
+            if (!entity.level().isClientSide()){
+                entity.reviveCaps();
+                ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
+                    var attributes = attributeAnomaly.getAttribute();
+                    for (Map.Entry<UUID, IAttributeAnomaly> entry : attributes.entrySet()) {
+                        IAttributeAnomaly attribute = entry.getValue();
+                        if (attribute != AttributeAnomaly.NONE) {
+                            dispatchAttributeEffect(entity, attribute, instance -> {
+                                instance.onLeaveLevel(entity, attributeAnomaly);
+                            });
+                        }
+                    }
+                }, true);
+                entity.invalidateCaps();
+            }
+        }
     }
 
     @SubscribeEvent
@@ -177,18 +224,6 @@ public class ZCZEvents {
             return;
         }
         ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
-            var anomalyLimit = attributeAnomaly.getAnomalyLimit();
-            if (anomalyLimit.isEmpty()) {
-                for (AttributeAnomaly anomaly : AttributeAnomaly.values()) {
-                    if (!anomaly.isSpecial()) {
-                        var limit = (int) ((30) * entity.getMaxHealth());
-                        if (anomaly.equals(AttributeAnomaly.PHYSICAL)) {
-                            limit = (int) (limit * 1.2);
-                        }
-                        attributeAnomaly.addAnomalyLimit(anomaly, limit);
-                    }
-                }
-            }
             var attributes = attributeAnomaly.getAttribute();
             if (!attributes.isEmpty()) {
                 for (Map.Entry<UUID, IAttributeAnomaly> entry : attributes.entrySet()) {
@@ -212,6 +247,7 @@ public class ZCZEvents {
         IAttributeAnomaly attribute = anomalySource.attributeAnomaly();
         Level level = entity.level();
         boolean isAttributeEffect = damageSource.is(ZCZDamageTypes.ATTRIBUTE_EFFECT) || attribute.isSpecial();
+        boolean isAttributeDot = damageSource.is(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT);
         boolean isShatter = damageSource.is(ZCZDamageTypes.SHATTER);
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
@@ -223,6 +259,14 @@ public class ZCZEvents {
         } else {
             ZCZS2CNetwork.sendIndicator(serverLevel, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), 64.0, new DamageIndicatorPacket((AttributeAnomaly) attribute, entity.getX(), entity.getY() + entity.getBbHeight(), entity.getZ(), amount, isAttributeEffect, CritRecord.matches(damageSource), Component.translatable(attribute != AttributeAnomaly.NONE ? attribute.getAttributeEffect().getEffectLang().getTranslationKey() : "")));
         }
+
+        ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
+            if (attribute != AttributeAnomaly.NONE && !isAttributeDot) {
+                dispatchAttributeEffect(entity, AttributeAnomaly.ETHER, instance -> {
+                    instance.onLivingDamage((LivingEntity) damageSource.getDirectEntity(), entity, attributeAnomaly);
+                });
+            }
+        }, true);
     }
 
     @SubscribeEvent

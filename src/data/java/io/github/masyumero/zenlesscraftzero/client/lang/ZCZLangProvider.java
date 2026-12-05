@@ -42,6 +42,7 @@ public class ZCZLangProvider extends BaseLangProvider {
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.FIRE), "Fire DMG Bonus", "炎属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ICE), "Ice DMG Bonus", "氷属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ELECTRIC), "Electric DMG Bonus", "電気属性ダメージボーナス", "", "");
+        addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ETHER), "Ether DMG Bonus", "エーテル属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.CRIT_RATE, "CRIT Rate", "会心率", "", "");
         addAttribute(ZCZAttributes.CRIT_DAMAGE, "CRIT DMG", "会心ダメージ", "", "");
         addAttribute(ZCZAttributes.PEN, "PEN", "貫通値", "", "");
@@ -65,6 +66,8 @@ public class ZCZLangProvider extends BaseLangProvider {
         addENJP(ZCZLang.DISC_STAT_PHYSICAL_DMG, "Physical DMG Bonus %s %s%%", "物理属性ダメージボーナス %s %s%%");
         addENJP(ZCZLang.DISC_STAT_FIRE_DMG, "Fire DMG Bonus %s %s%%", "炎属性ダメージボーナス %s %s%%");
         addENJP(ZCZLang.DISC_STAT_ICE_DMG, "Ice DMG Bonus %s %s%%", "氷属性ダメージボーナス %s %s%%");
+        addENJP(ZCZLang.DISC_STAT_ELECTRIC_DMG, "Electric DMG Bonus %s %s%%", "電気ダメージボーナス %s %s%%");
+        addENJP(ZCZLang.DISC_STAT_ETHER_DMG, "Ether DMG Bonus %s %s%%", "エーテルダメージボーナス %s %s%%");
 
         addENJP(ZCZItems.MOLDED_PLATING_AGENT.get(), "Molded Plating Agent", "可塑化助剤");
         addENJP(ZCZItems.CRYSTALLIZED_PLATING_AGENT.get(), "Crystallized Plating Agent", "結晶化助剤");
@@ -80,6 +83,8 @@ public class ZCZLangProvider extends BaseLangProvider {
         addENJP(ZCZLang.ANOMALY_ICE, "Ice", "氷");
         addENJP(ZCZLang.ANOMALY_EFFECT_ELECTRIC, "Shock!!", "感電!!");
         addENJP(ZCZLang.ANOMALY_ELECTRIC, "Electric", "電気");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ETHER, "Corruption!!", "侵蝕!!");
+        addENJP(ZCZLang.ANOMALY_ETHER, "Ether", "エーテル");
 
         addDisc(DiscSet.ASTRAL_VOICE, "Astral Voice", "静寂のアストラ");
         addDisc(DiscSet.FREEDOM_BLUES, "Freedom Blues", "フリーダム・ブルース");

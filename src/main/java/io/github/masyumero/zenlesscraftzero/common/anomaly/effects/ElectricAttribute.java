@@ -1,27 +1,22 @@
-package io.github.masyumero.zenlesscraftzero.common.anomaly;
+package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
-import io.github.masyumero.zenlesscraftzero.common.network.s2c.DamageIndicatorPacket;
-import io.github.masyumero.zenlesscraftzero.common.network.s2c.ZCZS2CNetwork;
-import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
 import lombok.Getter;
 import lombok.Setter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class FireAttribute extends AbstractAttributeEffect {
+public class ElectricAttribute extends AbstractAttributeEffect {
 
-    public static final FireAttribute INSTANCE = new FireAttribute();
+    public static final ElectricAttribute INSTANCE = new ElectricAttribute();
     private static final Map<LivingEntity, IAttributeEffect> ATTRIBUTES = new HashMap<>();
     @Getter
     @Setter
@@ -29,28 +24,28 @@ public class FireAttribute extends AbstractAttributeEffect {
 
     @Override
     public float getEffectMultiplier() {
-        return 0.5f;
+        return 1.25f;
     }
 
     @Override
     public float getDisorderMultiplier() {
-        return 4.5f + (10 - (duration >> 1) * 2) * 0.5f;
+        return 4.5f + (10 - duration) * 1.25f;
     }
 
     @Override
     public IAttributeAnomaly getAttributeAnomaly() {
-        return AttributeAnomaly.FIRE;
+        return AttributeAnomaly.ELECTRIC;
     }
 
     @Override
     public ILangEntry getEffectLang() {
-        return ZCZLang.ANOMALY_EFFECT_FIRE;
+        return ZCZLang.ANOMALY_EFFECT_ELECTRIC;
     }
 
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
-        durationDamage(attacker, anomalyTarget, 10);
+        durationDamage(attacker, anomalyTarget, 20);
     }
 
     @Override
@@ -60,22 +55,22 @@ public class FireAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    protected void removeAttribute(LivingEntity entity) {
+        ATTRIBUTES.remove(entity);
+    }
+
+    @Override
     public void addInstance(LivingEntity entity, IAttributeEffect instance) {
         ATTRIBUTES.put(entity, instance);
     }
 
     @Override
-    public FireAttribute getInstance(LivingEntity entity) {
-        return (FireAttribute) ATTRIBUTES.get(entity);
+    public IAttributeEffect getInstance(LivingEntity entity) {
+        return ATTRIBUTES.get(entity);
     }
 
     @Override
-    public FireAttribute create() {
-        return new FireAttribute();
-    }
-
-    @Override
-    protected int getDefaultDuration() {
-        return 20;
+    public IAttributeEffect create() {
+        return new ElectricAttribute();
     }
 }

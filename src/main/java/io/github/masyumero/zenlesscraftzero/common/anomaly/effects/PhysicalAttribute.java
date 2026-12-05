@@ -1,9 +1,10 @@
-package io.github.masyumero.zenlesscraftzero.common.anomaly;
+package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import lombok.Getter;
 import lombok.Setter;
@@ -59,12 +60,19 @@ public class PhysicalAttribute extends AbstractAttributeEffect {
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
-        reduceDuration();
+        if (anomalyTarget.tickCount % 20 == 0) {
+            reduceDuration();
+        }
     }
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
         this.hurt(anomalyTarget, source, computeDamage(attacker));
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
+    }
+
+    @Override
+    protected void removeAttribute(LivingEntity entity) {
+        ATTRIBUTES.remove(entity);
     }
 }

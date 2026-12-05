@@ -28,6 +28,10 @@ public interface IAttributeEffect {
 
     default void onLivingDeath(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
 
+    default void onLivingDamage(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {};
+
+    default void onLeaveLevel(LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
+
     default void onDisorder(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
 
     void addInstance(LivingEntity entity, IAttributeEffect instance);

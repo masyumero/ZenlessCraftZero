@@ -1,7 +1,8 @@
-package io.github.masyumero.zenlesscraftzero.common.anomaly;
+package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import io.github.masyumero.zenlesscraftzero.common.network.s2c.DamageIndicatorPacket;
 import io.github.masyumero.zenlesscraftzero.common.network.s2c.ZCZS2CNetwork;
@@ -11,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
@@ -67,6 +69,15 @@ public abstract class AbstractAttributeEffect implements IAttributeEffect {
         var baseDamage = computeDamage(attacker);
         return baseDamage * getDisorderMultiplier();
     }
+
+    @Override
+    public void onLeaveLevel(LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
+        if (anomalyTarget.getRemovalReason() != Entity.RemovalReason.CHANGED_DIMENSION && anomalyTarget.getRemovalReason() != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
+            removeAttribute(anomalyTarget);
+        }
+    }
+
+    protected void removeAttribute(LivingEntity entity) {}
 
     protected void reduceDuration() {
         setDuration(Math.max(getDuration() - 1, 0));

@@ -45,6 +45,8 @@ public class DiscLevelStat {
         putAttributeBonus(DiscStat.PHYSICAL_DMG_BONUS);
         putAttributeBonus(DiscStat.FIRE_DMG_BONUS);
         putAttributeBonus(DiscStat.ICE_DMG_BONUS);
+        putAttributeBonus(DiscStat.ELECTRIC_DMG_BONUS);
+        putAttributeBonus(DiscStat.ETHER_DMG_BONUS);
         STAT.put(DiscRank.RANK_S, DiscStat.ANOMALY_PROFICIENCY, new double[]{23, 27, 32, 36, 41, 46, 50, 55, 59, 64, 69, 73, 78, 82, 87, 92});
         STAT.put(DiscRank.RANK_A, DiscStat.ANOMALY_PROFICIENCY, new double[]{15, 18, 22, 26, 30, 33, 37, 41, 45, 48, 52, 56, 60});
         STAT.put(DiscRank.RANK_B, DiscStat.ANOMALY_PROFICIENCY, new double[]{8, 10, 13, 16, 18, 21, 24, 26, 29, 32});

@@ -1,9 +1,10 @@
-package io.github.masyumero.zenlesscraftzero.common.anomaly;
+package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZAttributes;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
@@ -127,5 +128,10 @@ public class IceAttribute extends AbstractAttributeEffect {
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
         freezeCount = 3;
+    }
+
+    @Override
+    protected void removeAttribute(LivingEntity entity) {
+        ATTRIBUTES.remove(entity);
     }
 }

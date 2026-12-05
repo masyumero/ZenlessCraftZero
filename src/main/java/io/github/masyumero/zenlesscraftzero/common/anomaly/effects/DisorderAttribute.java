@@ -1,9 +1,10 @@
-package io.github.masyumero.zenlesscraftzero.common.anomaly;
+package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
 import lombok.Getter;
@@ -65,5 +66,6 @@ public class DisorderAttribute extends AbstractAttributeEffect {
         var disorderDamage = instance.computeDisorderDamage(attacker);
         var source = new DamageSource(anomalyTarget.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.DISORDER), attacker);
         this.hurt(anomalyTarget, source, disorderDamage);
+        ATTRIBUTES.remove(anomalyTarget);
     }
 }

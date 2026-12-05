@@ -27,6 +27,8 @@ public enum ZCZLang implements ILangEntry {
     DISC_STAT_PHYSICAL_DMG("disc", "stat_physical_dmg"),
     DISC_STAT_FIRE_DMG("disc", "stat_fire_dmg"),
     DISC_STAT_ICE_DMG("disc", "stat_ice_dmg"),
+    DISC_STAT_ELECTRIC_DMG("disc", "stat_electric_dmg"),
+    DISC_STAT_ETHER_DMG("disc", "stat_ether_dmg"),
 
     ATTRIBUTE_CRIT_RATE("attribute", "crit_rate"),
     ATTRIBUTE_CRIT_DAMAGE("attribute", "crit_damage"),
@@ -39,6 +41,7 @@ public enum ZCZLang implements ILangEntry {
     ATTRIBUTE_FIRE_DMG_BONUS("attribute", "fire_dmg_bonus"),
     ATTRIBUTE_ICE_DMG_BONUS("attribute", "ice_dmg_bonus"),
     ATTRIBUTE_ELECTRIC_DMG_BONUS("attribute", "electric_dmg_bonus"),
+    ATTRIBUTE_ETHER_DMG_BONUS("attribute", "ether_dmg_bonus"),
 
     ANOMALY_EFFECT_DISORDER("anomaly_effect", "disorder"),
     ANOMALY_DISORDER("anomaly", "disorder"),
@@ -49,8 +52,10 @@ public enum ZCZLang implements ILangEntry {
     ANOMALY_EFFECT_ICE("anomaly_effect", "ice"),
     ANOMALY_EFFECT_ICE_SHATTER("anomaly_effect", "ice_shatter"),
     ANOMALY_ICE("anomaly", "ice"),
-    ANOMALY_ELECTRIC("anomaly", "electric"),
     ANOMALY_EFFECT_ELECTRIC("anomaly_effect", "electric"),
+    ANOMALY_ELECTRIC("anomaly", "electric"),
+    ANOMALY_EFFECT_ETHER("anomaly_effect", "ether"),
+    ANOMALY_ETHER("anomaly", "ether"),
 
     ASTRAL_VOICE_TWO_PIECE_TOOLTIP("disc", "astral_voice_two_piece_tooltip"),
     ASTRAL_VOICE_FOUR_PIECE_TOOLTIP("disc", "astral_voice_four_piece_tooltip"),
