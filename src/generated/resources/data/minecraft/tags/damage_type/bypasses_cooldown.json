@@ -15,6 +15,10 @@
     {
       "id": "zenless_craft_zero:disorder",
       "required": false
+    },
+    {
+      "id": "zenless_craft_zero:vortex",
+      "required": false
     }
   ]
 }
