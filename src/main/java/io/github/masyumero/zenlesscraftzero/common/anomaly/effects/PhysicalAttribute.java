@@ -33,6 +33,11 @@ public class PhysicalAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getVortexMultiplier() {
+        return 8.75f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.PHYSICAL;
     }
@@ -59,7 +64,6 @@ public class PhysicalAttribute extends AbstractAttributeEffect {
 
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
-        super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         if (anomalyTarget.tickCount % 20 == 0) {
             reduceDuration();
         }

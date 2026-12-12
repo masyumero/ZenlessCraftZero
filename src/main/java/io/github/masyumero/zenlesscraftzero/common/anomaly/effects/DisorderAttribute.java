@@ -20,9 +20,6 @@ public class DisorderAttribute extends AbstractAttributeEffect {
 
     public static final DisorderAttribute INSTANCE = new DisorderAttribute();
     private static final Map<LivingEntity, IAttributeEffect> ATTRIBUTES = new HashMap<>();
-    @Getter
-    @Setter
-    private int duration = 0;
 
     @Override
     public float getEffectMultiplier() {
@@ -33,6 +30,19 @@ public class DisorderAttribute extends AbstractAttributeEffect {
     public float getDisorderMultiplier() {
         return 0;
     }
+
+    @Override
+    public float getVortexMultiplier() {
+        return 0;
+    }
+
+    @Override
+    public int getDuration() {
+        return 0;
+    }
+
+    @Override
+    public void setDuration(int duration) {}
 
     @Override
     public IAttributeAnomaly getAttributeAnomaly() {
@@ -50,22 +60,20 @@ public class DisorderAttribute extends AbstractAttributeEffect {
     }
 
     @Override
-    public IAttributeEffect getInstance(LivingEntity entity) {
-        return ATTRIBUTES.get(entity);
+    public DisorderAttribute getInstance(LivingEntity entity) {
+        return (DisorderAttribute) ATTRIBUTES.get(entity);
     }
 
     @Override
-    public IAttributeEffect create() {
+    public DisorderAttribute create() {
         return new DisorderAttribute();
     }
 
-    @Override
     public void onDisorder(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         var activeAttribute = targetCap.getActiveAttribute();
         var instance = activeAttribute.getAttributeEffect().getInstance(anomalyTarget);
-        var disorderDamage = instance.computeDisorderDamage(attacker);
         var source = new DamageSource(anomalyTarget.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.DISORDER), attacker);
-        this.hurt(anomalyTarget, source, disorderDamage);
+        this.hurt(anomalyTarget, source, instance.computeDisorderDamage(attacker));
         ATTRIBUTES.remove(anomalyTarget);
     }
 }

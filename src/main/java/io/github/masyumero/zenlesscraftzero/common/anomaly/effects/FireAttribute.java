@@ -33,6 +33,11 @@ public class FireAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getVortexMultiplier() {
+        return 19f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.FIRE;
     }
@@ -44,7 +49,6 @@ public class FireAttribute extends AbstractAttributeEffect {
 
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
-        super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         durationDamage(attacker, anomalyTarget, 10);
     }
 

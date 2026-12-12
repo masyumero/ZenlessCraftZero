@@ -15,7 +15,9 @@ public enum AttributeAnomaly implements IAttributeAnomaly {
     FIRE("fire", ZCZLang.ANOMALY_FIRE, FireAttribute.INSTANCE, 0xFF5623),
     ICE("ice", ZCZLang.ANOMALY_ICE, IceAttribute.INSTANCE, 0x95EAE9),
     ELECTRIC("electric", ZCZLang.ANOMALY_ELECTRIC, ElectricAttribute.INSTANCE, 0x33B6FE),
-    ETHER("ether", ZCZLang.ANOMALY_ETHER, EtherAttribute.INSTANCE, 0xFE427E);
+    ETHER("ether", ZCZLang.ANOMALY_ETHER, EtherAttribute.INSTANCE, 0xFE427E),
+    WIND("wind", ZCZLang.ANOMALY_WIND, WindAttribute.INSTANCE, 0xA6C5FD),
+    VORTEX("vortex", ZCZLang.ANOMALY_VORTEX, VortexAttribute.INSTANCE, 0xA6C5FD, true);
 
     private final String id;
     private final ILangEntry langEntry;
@@ -36,8 +38,8 @@ public enum AttributeAnomaly implements IAttributeAnomaly {
     }
 
     public static AttributeAnomaly getFromId(String id) {
-        for (AttributeAnomaly stat : AttributeAnomaly.values()) {
-            if (stat.id.equals(id)) return stat;
+        for (AttributeAnomaly anomaly : AttributeAnomaly.values()) {
+            if (anomaly.id.equals(id)) return anomaly;
         }
         return null;
     }

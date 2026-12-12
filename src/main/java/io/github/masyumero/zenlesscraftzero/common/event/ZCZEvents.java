@@ -10,6 +10,7 @@ import io.github.masyumero.zenlesscraftzero.api.equip.disc.sets.IDiscBonuses;
 import io.github.masyumero.zenlesscraftzero.common.CritRecord;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.effects.DisorderAttribute;
+import io.github.masyumero.zenlesscraftzero.common.anomaly.effects.VortexAttribute;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.AttributeAnomalyProvider;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.AttributeProvider;
 import io.github.masyumero.zenlesscraftzero.common.equip.disc.sets.DiscSet;
@@ -98,11 +99,18 @@ public class ZCZEvents {
         action.accept(instance);
     }
 
-    private static void dispatchDisorder(LivingEntity entity, Consumer<IAttributeEffect> action) {
+    private static void dispatchDisorder(LivingEntity entity, Consumer<DisorderAttribute> action) {
         DisorderAttribute disorderAttribute = DisorderAttribute.INSTANCE;
         IAttributeEffect instance = disorderAttribute.create();
         disorderAttribute.addInstance(entity, instance);
         action.accept(disorderAttribute.getInstance(entity));
+    }
+
+    private static void dispatchVortex(LivingEntity entity, Consumer<VortexAttribute> action) {
+        VortexAttribute vortexAttribute = VortexAttribute.INSTANCE;
+        IAttributeEffect instance = vortexAttribute.create();
+        vortexAttribute.addInstance(entity, instance);
+        action.accept(vortexAttribute.getInstance(entity));
     }
 
     @SubscribeEvent
@@ -223,19 +231,23 @@ public class ZCZEvents {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
+
         ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
             var attributes = attributeAnomaly.getAttribute();
             if (!attributes.isEmpty()) {
                 for (Map.Entry<UUID, IAttributeAnomaly> entry : attributes.entrySet()) {
                     UUID uuid = entry.getKey();
                     IAttributeAnomaly attribute = entry.getValue();
-                    if (serverLevel.getEntity(uuid) instanceof LivingEntity livingEntity) {
-                        if (attribute != AttributeAnomaly.NONE) {
-                            dispatchAttributeEffect(entity, attribute, instance -> {
-                                instance.anomalyEffectTick(livingEntity, entity, attributeAnomaly);
-                            });
+                    dispatchAttributeEffect(entity, attribute, instance -> {
+                        if (attributeAnomaly.getActiveAttribute() == attribute) {
+                            if (serverLevel.getEntity(uuid) instanceof LivingEntity livingEntity) {
+                                if (attribute != AttributeAnomaly.NONE) {
+                                    instance.anomalyEffectTick(livingEntity, entity, attributeAnomaly);
+                                }
+                            }
                         }
-                    }
+                        instance.tick(entity.tickCount, attributeAnomaly);
+                    });
                 }
             }
         }, true);
@@ -262,8 +274,8 @@ public class ZCZEvents {
 
         ZCZUtil.getAttributeAnomaly(entity, attributeAnomaly -> {
             if (attribute != AttributeAnomaly.NONE && !isAttributeDot) {
-                dispatchAttributeEffect(entity, AttributeAnomaly.ETHER, instance -> {
-                    instance.onLivingDamage((LivingEntity) damageSource.getDirectEntity(), entity, attributeAnomaly);
+                dispatchAttributeEffect(entity, attribute, instance -> {
+                    instance.onLivingDamage(anomalySource, attributeAnomaly);
                 });
             }
         }, true);
@@ -286,7 +298,7 @@ public class ZCZEvents {
         Level level = entity.level();
         DamageSource source = event.getSource();
         var attacker = source.getDirectEntity();
-        boolean isAttributeEffect = source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT) || source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT) || source.is(ZCZDamageTypes.SHATTER) || source.is(ZCZDamageTypes.DISORDER);
+        boolean isAttributeEffect = source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT) || source.is(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT) || source.is(ZCZDamageTypes.SHATTER) || source.is(ZCZDamageTypes.DISORDER) || source.is(ZCZDamageTypes.VORTEX);
         if (!(level instanceof ServerLevel)) {
             return;
         }
@@ -309,18 +321,24 @@ public class ZCZEvents {
                                 attributeAnomaly.addAnomalyBuildup(attackerUUID, attribute, buildup);
                                 var anomalyLimit = attributeAnomaly.getAnomalyLimit().getOrDefault(attribute, 0);
                                 var anomalyBuildup = attributeAnomaly.getAnomalyBuildup().get(attackerUUID, attribute);
-                                if (anomalyBuildup != null && anomalyBuildup.equals(anomalyLimit) && attributeAnomaly.getCooldowns().getOrDefault(attribute, 0) == 0) {
-                                    var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT), attacker);
-                                    dispatchAttributeEffect(entity, attribute, instance -> {
-                                        IAttributeAnomaly activeAttribute = attributeAnomaly.getActiveAttribute();
-                                        if (activeAttribute != null && activeAttribute != instance.getAttributeAnomaly()) {
-                                            dispatchDisorder(entity, disorderInstance -> {
-                                                disorderInstance.onDisorder(livingEntity, entity, attributeAnomaly);
-                                            });
-                                        }
+                                dispatchAttributeEffect(entity, attribute, instance -> {
+                                    IAttributeAnomaly activeAttribute = attributeAnomaly.getActiveAttribute();
+                                    if (anomalyBuildup != null && anomalyBuildup.equals(anomalyLimit) && attributeAnomaly.getCooldowns().getOrDefault(attribute, 0) == 0) {
+                                        var damageSource = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT), attacker);
                                         instance.onAnomalyEffect(livingEntity, entity, attributeAnomaly, damageSource);
-                                    });
-                                }
+                                        if (activeAttribute != null && activeAttribute != attribute) {
+                                            if (activeAttribute == AttributeAnomaly.WIND || attribute == AttributeAnomaly.WIND) {
+                                                dispatchVortex(entity, vortexInstance -> {
+                                                    vortexInstance.onVortex(livingEntity, entity, attributeAnomaly);
+                                                });
+                                            } else {
+                                                dispatchDisorder(entity, disorderInstance -> {
+                                                    disorderInstance.onDisorder(livingEntity, entity, attributeAnomaly);
+                                                });
+                                            }
+                                        }
+                                    }
+                                });
                             }
                         }
                     });

@@ -29,6 +29,7 @@ public enum ZCZLang implements ILangEntry {
     DISC_STAT_ICE_DMG("disc", "stat_ice_dmg"),
     DISC_STAT_ELECTRIC_DMG("disc", "stat_electric_dmg"),
     DISC_STAT_ETHER_DMG("disc", "stat_ether_dmg"),
+    DISC_STAT_WIND_DMG("disc", "stat_wind_dmg"),
 
     ATTRIBUTE_CRIT_RATE("attribute", "crit_rate"),
     ATTRIBUTE_CRIT_DAMAGE("attribute", "crit_damage"),
@@ -42,6 +43,7 @@ public enum ZCZLang implements ILangEntry {
     ATTRIBUTE_ICE_DMG_BONUS("attribute", "ice_dmg_bonus"),
     ATTRIBUTE_ELECTRIC_DMG_BONUS("attribute", "electric_dmg_bonus"),
     ATTRIBUTE_ETHER_DMG_BONUS("attribute", "ether_dmg_bonus"),
+    ATTRIBUTE_WIND_DMG_BONUS("attribute", "wind_dmg_bonus"),
 
     ANOMALY_EFFECT_DISORDER("anomaly_effect", "disorder"),
     ANOMALY_DISORDER("anomaly", "disorder"),
@@ -56,6 +58,10 @@ public enum ZCZLang implements ILangEntry {
     ANOMALY_ELECTRIC("anomaly", "electric"),
     ANOMALY_EFFECT_ETHER("anomaly_effect", "ether"),
     ANOMALY_ETHER("anomaly", "ether"),
+    ANOMALY_EFFECT_WIND("anomaly_effect", "wind"),
+    ANOMALY_WIND("anomaly", "wind"),
+    ANOMALY_VORTEX("anomaly_effect", "vortex"),
+    ANOMALY_EFFECT_VORTEX("anomaly", "vortex"),
 
     ASTRAL_VOICE_TWO_PIECE_TOOLTIP("disc", "astral_voice_two_piece_tooltip"),
     ASTRAL_VOICE_FOUR_PIECE_TOOLTIP("disc", "astral_voice_four_piece_tooltip"),

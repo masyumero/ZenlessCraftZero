@@ -1,6 +1,7 @@
 package io.github.masyumero.zenlesscraftzero.common.anomaly.effects;
 
 import io.github.masyumero.zenlesscraftzero.ZCZLang;
+import io.github.masyumero.zenlesscraftzero.api.anomaly.AnomalySource;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeEffect;
 import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
@@ -36,6 +37,11 @@ public class EtherAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getVortexMultiplier() {
+        return 19f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.ETHER;
     }
@@ -47,7 +53,6 @@ public class EtherAttribute extends AbstractAttributeEffect {
 
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
-        super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         if (anomalyTarget.tickCount % 10 == 0) {
             bonusDamage = true;
         }
@@ -59,17 +64,19 @@ public class EtherAttribute extends AbstractAttributeEffect {
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
-        sendEffectMessage(anomalyTarget);
         bonusDamage = true;
+        sendEffectMessage(anomalyTarget);
     }
 
     @Override
-    public void onLivingDamage(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
+    public void onLivingDamage(AnomalySource anomalySource, IAttributeAnomalyCapability targetCap) {
         if (duration != 0) {
             if (bonusDamage) {
-                DamageSource source = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
-                this.hurt(anomalyTarget, source, computeDamage(attacker));
-                bonusDamage = false;
+                if (anomalySource.source().getDirectEntity() instanceof LivingEntity attacker) {
+                    DamageSource source = new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ZCZDamageTypes.ATTRIBUTE_EFFECT_DOT), attacker);
+                    this.hurt(anomalySource.entity(), source, computeDamage(attacker));
+                    bonusDamage = false;
+                }
             }
         }
     }

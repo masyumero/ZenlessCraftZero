@@ -31,6 +31,7 @@ public enum DiscStat {
     ICE_DMG_BONUS(ZCZLang.DISC_STAT_ICE_DMG, AttributeAnomaly.ICE),
     ELECTRIC_DMG_BONUS(ZCZLang.DISC_STAT_ELECTRIC_DMG, AttributeAnomaly.ELECTRIC),
     ETHER_DMG_BONUS(ZCZLang.DISC_STAT_ETHER_DMG, AttributeAnomaly.ETHER),
+    WIND_DMG_BONUS(ZCZLang.DISC_STAT_WIND_DMG, AttributeAnomaly.WIND),
     ANOMALY_MASTERY("anomaly_mastery", ZCZLang.DISC_STAT_ANOMALY_MASTERY, ZCZAttributes.ANOMALY_MASTERY, AttributeModifier.Operation.MULTIPLY_BASE, false, DiscPartition.PARTITION_6),
     //IMPACT("impact", ZCZLang.DISC_STAT_IMPACT, , AttributeModifier.Operation.MULTIPLY_BASE, false, DiscPartition.PARTITION_6)
     //ENERGY_REGEN("energy_regen", ZCZLang.DISC_STAT_ENERGY_REGEN, , AttributeModifier.Operation.MULTIPLY_BASE, false, DiscPartition.PARTITION_6)

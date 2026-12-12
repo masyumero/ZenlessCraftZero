@@ -8,11 +8,11 @@ import net.minecraft.world.entity.LivingEntity;
 
 public interface IAttributeEffect {
 
-    void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap);
-
     float getEffectMultiplier();
 
     float getDisorderMultiplier();
+
+    float getVortexMultiplier();
 
     int getDuration();
 
@@ -28,11 +28,13 @@ public interface IAttributeEffect {
 
     default void onLivingDeath(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
 
-    default void onLivingDamage(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {};
+    default void onLivingDamage(AnomalySource anomalySource, IAttributeAnomalyCapability targetCap) {}
 
     default void onLeaveLevel(LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
 
-    default void onDisorder(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
+    default void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {}
+
+    default void tick(int tickCount, IAttributeAnomalyCapability capability) {}
 
     void addInstance(LivingEntity entity, IAttributeEffect instance);
 
@@ -44,7 +46,9 @@ public interface IAttributeEffect {
 
     default float computeDisorderDamage(LivingEntity attacker) { return 0.0f; }
 
-    default boolean hurt(LivingEntity entity, DamageSource source, float amount) {
-        return ((IMixinLivingEntity) entity).zenless_zone_craft$hurt(new AnomalySource(entity, source, getAttributeAnomaly()), amount);
+    default float computeVortexDamage(LivingEntity attacker) { return 0.0f; }
+
+    default boolean hurt(LivingEntity target, DamageSource source, float amount) {
+        return ((IMixinLivingEntity) target).zenless_zone_craft$hurt(new AnomalySource(target, source, getAttributeAnomaly()), amount);
     }
 }

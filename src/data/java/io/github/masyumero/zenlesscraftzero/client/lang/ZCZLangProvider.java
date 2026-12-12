@@ -43,6 +43,7 @@ public class ZCZLangProvider extends BaseLangProvider {
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ICE), "Ice DMG Bonus", "氷属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ELECTRIC), "Electric DMG Bonus", "電気属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.ETHER), "Ether DMG Bonus", "エーテル属性ダメージボーナス", "", "");
+        addAttribute(ZCZAttributes.ATTRIBUTE_DMG_BONUS.get(AttributeAnomaly.WIND), "Wind DMG Bonus", "風属性ダメージボーナス", "", "");
         addAttribute(ZCZAttributes.CRIT_RATE, "CRIT Rate", "会心率", "", "");
         addAttribute(ZCZAttributes.CRIT_DAMAGE, "CRIT DMG", "会心ダメージ", "", "");
         addAttribute(ZCZAttributes.PEN, "PEN", "貫通値", "", "");
@@ -66,25 +67,29 @@ public class ZCZLangProvider extends BaseLangProvider {
         addENJP(ZCZLang.DISC_STAT_PHYSICAL_DMG, "Physical DMG Bonus %s %s%%", "物理属性ダメージボーナス %s %s%%");
         addENJP(ZCZLang.DISC_STAT_FIRE_DMG, "Fire DMG Bonus %s %s%%", "炎属性ダメージボーナス %s %s%%");
         addENJP(ZCZLang.DISC_STAT_ICE_DMG, "Ice DMG Bonus %s %s%%", "氷属性ダメージボーナス %s %s%%");
-        addENJP(ZCZLang.DISC_STAT_ELECTRIC_DMG, "Electric DMG Bonus %s %s%%", "電気ダメージボーナス %s %s%%");
-        addENJP(ZCZLang.DISC_STAT_ETHER_DMG, "Ether DMG Bonus %s %s%%", "エーテルダメージボーナス %s %s%%");
+        addENJP(ZCZLang.DISC_STAT_ELECTRIC_DMG, "Electric DMG Bonus %s %s%%", "電気属性ダメージボーナス %s %s%%");
+        addENJP(ZCZLang.DISC_STAT_ETHER_DMG, "Ether DMG Bonus %s %s%%", "エーテル属性ダメージボーナス %s %s%%");
+        addENJP(ZCZLang.DISC_STAT_WIND_DMG, "Wind DMG Bonus %s %s%%", "風属性ダメージボーナス %s %s%%");
 
         addENJP(ZCZItems.MOLDED_PLATING_AGENT.get(), "Molded Plating Agent", "可塑化助剤");
         addENJP(ZCZItems.CRYSTALLIZED_PLATING_AGENT.get(), "Crystallized Plating Agent", "結晶化助剤");
         addENJP(ZCZItems.ETHER_PLATING_AGENT.get(), "Ether Plating Agent", "エーテル助剤");
 
-        addENJP(ZCZLang.ANOMALY_EFFECT_DISORDER, "Disorder!!", "混沌!!");
-        addENJP(ZCZLang.ANOMALY_EFFECT_PHYSICAL, "Assault!!", "強撃!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_DISORDER, "DISORDER!!", "混沌!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_PHYSICAL, "ASSAULT!!", "強撃!!");
         addENJP(ZCZLang.ANOMALY_PHYSICAL, "Physical", "物理");
-        addENJP(ZCZLang.ANOMALY_EFFECT_FIRE, "Burn!!", "熱傷!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_FIRE, "BURN!!", "熱傷!!");
         addENJP(ZCZLang.ANOMALY_FIRE, "Fire", "炎");
-        addENJP(ZCZLang.ANOMALY_EFFECT_ICE, "Freeze!!", "凍結!!");
-        addENJP(ZCZLang.ANOMALY_EFFECT_ICE_SHATTER, "Shatter!!", "砕氷!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ICE, "FREEZE!!", "凍結!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ICE_SHATTER, "SHATTER!!", "砕氷!!");
         addENJP(ZCZLang.ANOMALY_ICE, "Ice", "氷");
-        addENJP(ZCZLang.ANOMALY_EFFECT_ELECTRIC, "Shock!!", "感電!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ELECTRIC, "SHOCK!!", "感電!!");
         addENJP(ZCZLang.ANOMALY_ELECTRIC, "Electric", "電気");
-        addENJP(ZCZLang.ANOMALY_EFFECT_ETHER, "Corruption!!", "侵蝕!!");
+        addENJP(ZCZLang.ANOMALY_EFFECT_ETHER, "CORRUPTED!!", "侵蝕!!");
         addENJP(ZCZLang.ANOMALY_ETHER, "Ether", "エーテル");
+        addENJP(ZCZLang.ANOMALY_EFFECT_WIND, "WINDSWEPT!!", "風化!!");
+        addENJP(ZCZLang.ANOMALY_WIND, "Wind", "風");
+        addENJP(ZCZLang.ANOMALY_EFFECT_VORTEX, "VORTEX!!", "乱流!!");
 
         addDisc(DiscSet.ASTRAL_VOICE, "Astral Voice", "静寂のアストラ");
         addDisc(DiscSet.FREEDOM_BLUES, "Freedom Blues", "フリーダム・ブルース");

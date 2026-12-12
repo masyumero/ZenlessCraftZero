@@ -28,5 +28,10 @@ public class ZCZDamageTypeBootstrap {
                 DamageScaling.NEVER,
                 0
         ));
+        context.register(ZCZDamageTypes.VORTEX, new DamageType(
+                "vortex",
+                DamageScaling.NEVER,
+                0
+        ));
     }
 }

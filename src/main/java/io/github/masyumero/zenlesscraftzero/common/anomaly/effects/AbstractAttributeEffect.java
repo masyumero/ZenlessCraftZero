@@ -23,21 +23,6 @@ import java.util.UUID;
 public abstract class AbstractAttributeEffect implements IAttributeEffect {
 
     @Override
-    public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
-        if (anomalyTarget.tickCount % 20 == 0) {
-            for (Map.Entry<UUID, IAttributeAnomaly> entry : targetCap.getAttribute().entrySet()) {
-                IAttributeAnomaly anomaly = entry.getValue();
-                Map<IAttributeAnomaly, Integer> cooldown = new HashMap<>();
-                cooldown.put(anomaly, Math.max(targetCap.getCooldowns().getOrDefault(anomaly, 0) -1, 0));
-                targetCap.setCooldowns(cooldown);
-            }
-        }
-        if (getDuration() == 0) {
-            targetCap.setActiveAttribute(null);
-        }
-    }
-
-    @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
         setDuration(getDefaultDuration());
         if (!getAttributeAnomaly().isSpecial()) {
@@ -71,9 +56,30 @@ public abstract class AbstractAttributeEffect implements IAttributeEffect {
     }
 
     @Override
+    public float computeVortexDamage(LivingEntity attacker) {
+        var baseDamage = computeDamage(attacker);
+        return baseDamage * getVortexMultiplier();
+    }
+
+    @Override
     public void onLeaveLevel(LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         if (anomalyTarget.getRemovalReason() != Entity.RemovalReason.CHANGED_DIMENSION && anomalyTarget.getRemovalReason() != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
             removeAttribute(anomalyTarget);
+        }
+    }
+
+    @Override
+    public void tick(int tickCount, IAttributeAnomalyCapability capability) {
+        if (tickCount % 20 == 0) {
+            for (Map.Entry<UUID, IAttributeAnomaly> entry : capability.getAttribute().entrySet()) {
+                IAttributeAnomaly anomaly = entry.getValue();
+                Map<IAttributeAnomaly, Integer> cooldown = new HashMap<>();
+                cooldown.put(anomaly, Math.max(capability.getCooldowns().getOrDefault(anomaly, 0) -1, 0));
+                capability.setCooldowns(cooldown);
+            }
+        }
+        if (getDuration() == 0) {
+            capability.setActiveAttribute(null);
         }
     }
 

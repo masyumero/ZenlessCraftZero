@@ -41,6 +41,11 @@ public class IceAttribute extends AbstractAttributeEffect {
     }
 
     @Override
+    public float getVortexMultiplier() {
+        return 13.75f;
+    }
+
+    @Override
     public IAttributeAnomaly getAttributeAnomaly() {
         return AttributeAnomaly.ICE;
     }
@@ -67,8 +72,10 @@ public class IceAttribute extends AbstractAttributeEffect {
 
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
-        super.anomalyEffectTick(attacker, anomalyTarget, targetCap);
         if (freezeCount != 0) {
+            if (targetCap.getActiveAttribute() == AttributeAnomaly.WIND) {
+                doShatter(attacker, anomalyTarget);
+            }
             if (anomalyTarget instanceof Mob targetMob) {
                 targetMob.setNoAi(true);
             }
