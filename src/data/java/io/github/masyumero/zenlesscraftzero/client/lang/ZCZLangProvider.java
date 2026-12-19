@@ -27,6 +27,15 @@ public class ZCZLangProvider extends BaseLangProvider {
             addCuriosSlot("partition_" + i, "Partition " + EN_NUMBER[i - 1], "パーティション" + i);
         }
 
+        addCuriosSlot("attribute_slot", "Attribute", "属性");
+
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.PHYSICAL).get(), "Physical", "物理");
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.FIRE).get(), "Fire", "炎");
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.ICE).get(), "Ice", "氷");
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.ETHER).get(), "Ether", "エーテル");
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.ELECTRIC).get(), "Electric", "電気");
+        addENJP(ZCZItems.getAttributeItem(AttributeAnomaly.WIND).get(), "Wind", "風");
+
         addENJP(ZCZLang.DISC_TWO_PIECE_TOOLTIP, "2-Piece Sets: ", "2セット: ");
         addENJP(ZCZLang.DISC_FOUR_PIECE_TOOLTIP, "4-Piece Sets: ", "4セット: ");
 

@@ -20,6 +20,7 @@ public class ZCZItemModelProvider extends ItemModelProvider {
             getBuilder(itemRO.getId().getPath()).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", ZCZUtil.rl("item/" + setting.set().getId()));
         });
 
+        ZCZItems.ATTRIBUTES.forEach((attribute, itemRO) -> basicItem(itemRO.get()));
         basicItem(ZCZItems.ICON.get());
     }
 }

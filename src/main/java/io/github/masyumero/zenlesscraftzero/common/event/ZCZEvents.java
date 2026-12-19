@@ -21,6 +21,7 @@ import io.github.masyumero.zenlesscraftzero.common.network.s2c.HealthIndicatorPa
 import io.github.masyumero.zenlesscraftzero.common.network.s2c.ZCZS2CNetwork;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZAttributes;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
+import io.github.masyumero.zenlesscraftzero.common.utils.ZCZAnomalyUtil;
 import io.github.masyumero.zenlesscraftzero.common.utils.ZCZUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -167,6 +168,9 @@ public class ZCZEvents {
                             if (anomaly.equals(AttributeAnomaly.PHYSICAL)) {
                                 limit = (int) (limit * 1.2);
                             }
+                            if (anomaly.equals(AttributeAnomaly.WIND)) {
+                                limit = (int) (limit * 0.5);
+                            }
                             attributeAnomaly.addAnomalyLimit(anomaly, 30);
                         }
                     }
@@ -311,12 +315,11 @@ public class ZCZEvents {
                         if (attribute != null) {
                             if (attribute != AttributeAnomaly.NONE) {
                                 UUID attackerUUID = attacker.getUUID();
-                                AttributeInstance masterlyAttribute = livingEntity.getAttribute(ZCZAttributes.ANOMALY_MASTERY.get());
-                                double masterly = masterlyAttribute != null ? masterlyAttribute.getValue() : 0;
+                                double masterly = livingEntity.getAttributeValue(ZCZAttributes.ANOMALY_MASTERY.get());
                                 int buildupEfficiency = 0;
                                 var buildupValue = 0;
-                                var targetAnomalyResistance = entity.getAttribute(ZCZAttributes.ANOMALY_RESISTANCE.get()).getValue();
-                                int buildup = (int) (100 * masterly / 100 * (100 + buildupEfficiency + buildupValue) / 100 * (1 - targetAnomalyResistance));
+                                var targetAnomalyResistance = entity.getAttributeValue(ZCZAttributes.ANOMALY_RESISTANCE.get());
+                                int buildup = ZCZAnomalyUtil.calcBuildup(100, (int) masterly, buildupEfficiency, buildupValue, (int) targetAnomalyResistance);
                                 attributeAnomaly.addAttribute(attackerUUID, attribute);
                                 attributeAnomaly.addAnomalyBuildup(attackerUUID, attribute, buildup);
                                 var anomalyLimit = attributeAnomaly.getAnomalyLimit().getOrDefault(attribute, 0);

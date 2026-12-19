@@ -67,6 +67,10 @@ public class ZCZItems {
         return DISCS.get(setting);
     }
 
+    public static RegistryObject<Item> getAttributeItem(AttributeAnomaly attributeAnomaly) {
+        return ATTRIBUTES.get(attributeAnomaly);
+    }
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
     }

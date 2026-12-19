@@ -73,9 +73,6 @@ public class IceAttribute extends AbstractAttributeEffect {
     @Override
     public void anomalyEffectTick(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap) {
         if (freezeCount != 0) {
-            if (targetCap.getActiveAttribute() == AttributeAnomaly.WIND) {
-                doShatter(attacker, anomalyTarget);
-            }
             if (anomalyTarget instanceof Mob targetMob) {
                 targetMob.setNoAi(true);
             }
@@ -133,8 +130,12 @@ public class IceAttribute extends AbstractAttributeEffect {
 
     @Override
     public void onAnomalyEffect(LivingEntity attacker, LivingEntity anomalyTarget, IAttributeAnomalyCapability targetCap, DamageSource source) {
+        if (targetCap.getActiveAttribute() == AttributeAnomaly.WIND) {
+            doShatter(attacker, anomalyTarget);
+        } else {
+            freezeCount = 3;
+        }
         super.onAnomalyEffect(attacker, anomalyTarget, targetCap, source);
-        freezeCount = 3;
     }
 
     @Override
