@@ -7,8 +7,6 @@ import io.github.masyumero.zenlesscraftzero.api.lang.ILangEntry;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.common.capability.entity.IAttributeAnomalyCapability;
 import io.github.masyumero.zenlesscraftzero.common.registries.ZCZDamageTypes;
-import lombok.Getter;
-import lombok.Setter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
