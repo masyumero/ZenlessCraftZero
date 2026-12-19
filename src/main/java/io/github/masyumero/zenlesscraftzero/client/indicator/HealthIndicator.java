@@ -7,12 +7,12 @@ import io.github.masyumero.zenlesscraftzero.api.anomaly.IAttributeAnomaly;
 import io.github.masyumero.zenlesscraftzero.api.indicator.AbstractIndicator;
 import io.github.masyumero.zenlesscraftzero.client.ZCZClientUtil;
 import io.github.masyumero.zenlesscraftzero.common.anomaly.AttributeAnomaly;
-import io.github.masyumero.zenlesscraftzero.common.utils.ZCZMathUtil;
 import io.github.masyumero.zenlesscraftzero.common.utils.ZCZUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -29,20 +29,27 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
 
     public static final HealthIndicator INSTANCE = new HealthIndicator();
     private static final List<Entry> ENTRIES = new ArrayList<>();
-    private static final List<ResourceLocation> HEALTH_INDICATORS = new ArrayList<>();
-    private static final List<ResourceLocation> ANOMALY_INDICATORS = new ArrayList<>();
-
-    static {
-        for (int i = 0; i < 39; i++) {
-            HEALTH_INDICATORS.add(ZCZUtil.rl("textures/health_indicator/" + i + ".png"));
-        }
-        for (int i = 0; i < 19; i++) {
-            ANOMALY_INDICATORS.add(ZCZUtil.rl("textures/anomaly_indicator/"+ i +".png"));
-        }
-    }
+    private static final ResourceLocation HEALTH_EMPTY = ZCZUtil.rl("textures/health_indicator/empty.png");
+    private static final ResourceLocation HEALTH_FULL = ZCZUtil.rl("textures/health_indicator/full.png");
+    private static final ResourceLocation HEALTH_DAMAGE = ZCZUtil.rl("textures/health_indicator/damage.png");
+    private static final ResourceLocation ANOMALY_EMPTY = ZCZUtil.rl("textures/anomaly_indicator/empty.png");
+    private static final ResourceLocation ANOMALY_FULL = ZCZUtil.rl("textures/anomaly_indicator/full.png");
+    private static final float HEALTH_BAR_START_U = 3.0F / 64.0F;
+    private static final float HEALTH_BAR_WIDTH_U = 40.0F / 64.0F;
+    private static final float ANOMALY_CENTER_U = 53.0F / 64.0F;
+    private static final float ANOMALY_CENTER_V = 24.5F / 64.0F;
+    private static final float ANOMALY_RADIUS = 7.5F / 64.0F;
+    private static final int DAMAGE_HOLD_TICKS = 20;
+    private static final int DAMAGE_FADE_TICKS = 20;
 
     public void add(AttributeAnomaly attributeAnomaly, int entityId) {
-        this.add(new Entry(attributeAnomaly, entityId));
+        Level level = Minecraft.getInstance().level;
+        Entity entity = level == null ? null : level.getEntity(entityId);
+        boolean healthInitialized = entity instanceof LivingEntity;
+        float initialHealthRatio = entity instanceof LivingEntity livingEntity
+                ? getHealthRatio(livingEntity)
+                : 0.0F;
+        this.add(new Entry(attributeAnomaly, entityId, initialHealthRatio, healthInitialized));
     }
 
     @Override
@@ -63,7 +70,28 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
             poseStack.pushPose();
             poseStack.translate(x, y, z);
             poseStack.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
-            ZCZClientUtil.drawTexture(poseStack, buffer, HEALTH_INDICATORS.get(ZCZMathUtil.normalize(livingEntity.getHealth(), livingEntity.getMaxHealth(), 38)), -1.0f, 1.0f, 0xFFFFFFFF);
+            float healthRatio = getHealthRatio(livingEntity);
+            ZCZClientUtil.drawTexture(poseStack, buffer, HEALTH_EMPTY, -1.0f, 1.0f, 0xFFFFFFFF);
+            if (healthRatio > 0.0F) {
+                float healthEndU = HEALTH_BAR_START_U + HEALTH_BAR_WIDTH_U * healthRatio;
+                ZCZClientUtil.drawTextureClippedHorizontally(poseStack, buffer, HEALTH_FULL, -1.0f, 1.0f, 0xFFFFFFFF, healthEndU);
+            }
+            if (entry.damageAgeTicks < DAMAGE_HOLD_TICKS + DAMAGE_FADE_TICKS) {
+                float fadeProgress = Mth.clamp(
+                        (entry.damageAgeTicks - DAMAGE_HOLD_TICKS) / (float) DAMAGE_FADE_TICKS,
+                        0.0F,
+                        1.0F
+                );
+
+                float damageEndRatio = Mth.lerp(fadeProgress, entry.damageEndRatio, entry.damageStartRatio);
+                float damageStartU = HEALTH_BAR_START_U + HEALTH_BAR_WIDTH_U * entry.damageStartRatio;
+                float damageEndU = HEALTH_BAR_START_U + HEALTH_BAR_WIDTH_U * damageEndRatio;
+                if (damageEndU > damageStartU) {
+                    ZCZClientUtil.drawTextureSegmentHorizontally(
+                            poseStack, buffer, HEALTH_DAMAGE, -1.0f, 1.0f, 0xFFFFFFFF, damageStartU, damageEndU
+                    );
+                }
+            }
             var color = (255 << 24) | entry.attributeAnomaly.getColor();
             ZCZUtil.getAttributeAnomaly(entity, anomaly -> {
                 if (!anomaly.getAnomalyBuildup().isEmpty()) {
@@ -74,7 +102,15 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
                         }
                     }
                     var anomalyLimit = anomaly.getAnomalyLimit();
-                    ZCZClientUtil.drawTexture(poseStack, buffer, ANOMALY_INDICATORS.get(ZCZMathUtil.normalize(anomalyBuildup, anomalyLimit.getOrDefault(entry.attributeAnomaly, 0), 18)), -1.0f, 1.0f, color);
+                    int limit = anomalyLimit.getOrDefault(entry.attributeAnomaly, 0);
+                    float anomalyRatio = limit > 0
+                            ? Mth.clamp(anomalyBuildup / (float) limit, 0.0F, 1.0F)
+                            : 0.0F;
+                    ZCZClientUtil.drawTexture(poseStack, buffer, ANOMALY_EMPTY, -1.0f, 1.0f, color);
+                    ZCZClientUtil.drawTextureRadialProgress(
+                            poseStack, buffer, ANOMALY_FULL, -1.0f, 1.0f, color,
+                            ANOMALY_CENTER_U, ANOMALY_CENTER_V, ANOMALY_RADIUS, anomalyRatio
+                    );
                 }}, false);
             poseStack.popPose();
         }
@@ -84,9 +120,10 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
 
     @Override
     protected void add(Entry indicator) {
-        for (int i = 0; i < ENTRIES.size(); i++) {
-            if (ENTRIES.get(i).entityId == indicator.entityId) {
-                ENTRIES.set(i, indicator);
+        for (Entry entry : ENTRIES) {
+            if (entry.entityId == indicator.entityId) {
+                entry.attributeAnomaly = indicator.attributeAnomaly;
+                entry.age = 0;
                 return;
             }
         }
@@ -95,18 +132,64 @@ public class HealthIndicator extends AbstractIndicator<HealthIndicator.Entry> {
 
     @Override
     public void tick() {
-        ENTRIES.removeIf(entry -> ++entry.age >= 100);
+        Level level = Minecraft.getInstance().level;
+        ENTRIES.removeIf(entry -> {
+            Entity entity = level == null ? null : level.getEntity(entry.entityId);
+            if (entity instanceof LivingEntity livingEntity) {
+                entry.trackHealth(getHealthRatio(livingEntity));
+            }
+            entry.damageAgeTicks = Math.min(entry.damageAgeTicks + 1, DAMAGE_HOLD_TICKS + DAMAGE_FADE_TICKS);
+            return ++entry.age >= 100;
+        });
+    }
+
+    private static float getHealthRatio(LivingEntity livingEntity) {
+        float maxHealth = livingEntity.getMaxHealth();
+        return maxHealth > 0.0F ? Mth.clamp(livingEntity.getHealth() / maxHealth, 0.0F, 1.0F) : 0.0F;
     }
 
     protected static class Entry implements IEntry {
-        public final AttributeAnomaly attributeAnomaly;
+        public AttributeAnomaly attributeAnomaly;
         public final int entityId;
         public int age;
+        public float lastHealthRatio;
+        public boolean healthInitialized;
+        public float damageStartRatio;
+        public float damageEndRatio;
+        public int damageAgeTicks = DAMAGE_HOLD_TICKS + DAMAGE_FADE_TICKS;
 
-        public Entry(AttributeAnomaly attributeAnomaly, int entityId) {
+        public Entry(AttributeAnomaly attributeAnomaly, int entityId, float initialHealthRatio, boolean healthInitialized) {
             this.attributeAnomaly = attributeAnomaly;
             this.entityId = entityId;
+            this.lastHealthRatio = initialHealthRatio;
+            this.healthInitialized = healthInitialized;
             this.age = 0;
+        }
+
+        private void trackHealth(float healthRatio) {
+            if (!healthInitialized) {
+                lastHealthRatio = healthRatio;
+                healthInitialized = true;
+                return;
+            }
+            if (healthRatio < lastHealthRatio) {
+                recordDamage(lastHealthRatio, healthRatio);
+            }
+            lastHealthRatio = healthRatio;
+        }
+
+        private void recordDamage(float healthBeforeRatio, float healthAfterRatio) {
+            if (healthAfterRatio >= healthBeforeRatio) {
+                return;
+            }
+
+            boolean damageIsActive = damageAgeTicks < DAMAGE_HOLD_TICKS + DAMAGE_FADE_TICKS;
+            boolean healthWasRestored = damageIsActive && healthBeforeRatio > damageStartRatio;
+            damageStartRatio = healthAfterRatio;
+            damageEndRatio = damageIsActive && !healthWasRestored
+                    ? Math.max(damageEndRatio, healthBeforeRatio)
+                    : healthBeforeRatio;
+            damageAgeTicks = 0;
         }
 
         @Override

@@ -170,7 +170,7 @@ public class ZCZEvents {
                             if (anomaly.equals(AttributeAnomaly.WIND)) {
                                 limit = (int) (limit * 0.5);
                             }
-                            attributeAnomaly.addAnomalyLimit(anomaly, 30);
+                            attributeAnomaly.addAnomalyLimit(anomaly, 1000);
                         }
                     }
                 }
