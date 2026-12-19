@@ -40,6 +40,7 @@
   "attribute.zenless_craft_zero.physical_dmg_bonusdesc": "",
   "attribute.zenless_craft_zero.wind_dmg_bonus": "Wind DMG Bonus",
   "attribute.zenless_craft_zero.wind_dmg_bonusdesc": "",
+  "curios.identifier.attribute_slot": "Attribute",
   "curios.identifier.partition_1": "Partition One",
   "curios.identifier.partition_2": "Partition Two",
   "curios.identifier.partition_3": "Partition Three",
@@ -92,7 +93,10 @@
   "item.zenless_craft_zero.astral_voice_6_rank_b": "Astral Voice",
   "item.zenless_craft_zero.astral_voice_6_rank_s": "Astral Voice",
   "item.zenless_craft_zero.crystallized_plating_agent": "Crystallized Plating Agent",
+  "item.zenless_craft_zero.electric": "Electric",
+  "item.zenless_craft_zero.ether": "Ether",
   "item.zenless_craft_zero.ether_plating_agent": "Ether Plating Agent",
+  "item.zenless_craft_zero.fire": "Fire",
   "item.zenless_craft_zero.freedom_blues_1_rank_a": "Freedom Blues",
   "item.zenless_craft_zero.freedom_blues_1_rank_b": "Freedom Blues",
   "item.zenless_craft_zero.freedom_blues_1_rank_s": "Freedom Blues",
@@ -111,5 +115,8 @@
   "item.zenless_craft_zero.freedom_blues_6_rank_a": "Freedom Blues",
   "item.zenless_craft_zero.freedom_blues_6_rank_b": "Freedom Blues",
   "item.zenless_craft_zero.freedom_blues_6_rank_s": "Freedom Blues",
-  "item.zenless_craft_zero.molded_plating_agent": "Molded Plating Agent"
+  "item.zenless_craft_zero.ice": "Ice",
+  "item.zenless_craft_zero.molded_plating_agent": "Molded Plating Agent",
+  "item.zenless_craft_zero.physical": "Physical",
+  "item.zenless_craft_zero.wind": "Wind"
 }

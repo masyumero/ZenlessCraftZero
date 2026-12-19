@@ -40,6 +40,7 @@
   "attribute.zenless_craft_zero.physical_dmg_bonusdesc": "",
   "attribute.zenless_craft_zero.wind_dmg_bonus": "風属性ダメージボーナス",
   "attribute.zenless_craft_zero.wind_dmg_bonusdesc": "",
+  "curios.identifier.attribute_slot": "属性",
   "curios.identifier.partition_1": "パーティション1",
   "curios.identifier.partition_2": "パーティション2",
   "curios.identifier.partition_3": "パーティション3",
@@ -92,7 +93,10 @@
   "item.zenless_craft_zero.astral_voice_6_rank_b": "静寂のアストラ",
   "item.zenless_craft_zero.astral_voice_6_rank_s": "静寂のアストラ",
   "item.zenless_craft_zero.crystallized_plating_agent": "結晶化助剤",
+  "item.zenless_craft_zero.electric": "電気",
+  "item.zenless_craft_zero.ether": "エーテル",
   "item.zenless_craft_zero.ether_plating_agent": "エーテル助剤",
+  "item.zenless_craft_zero.fire": "炎",
   "item.zenless_craft_zero.freedom_blues_1_rank_a": "フリーダム・ブルース",
   "item.zenless_craft_zero.freedom_blues_1_rank_b": "フリーダム・ブルース",
   "item.zenless_craft_zero.freedom_blues_1_rank_s": "フリーダム・ブルース",
@@ -111,5 +115,8 @@
   "item.zenless_craft_zero.freedom_blues_6_rank_a": "フリーダム・ブルース",
   "item.zenless_craft_zero.freedom_blues_6_rank_b": "フリーダム・ブルース",
   "item.zenless_craft_zero.freedom_blues_6_rank_s": "フリーダム・ブルース",
-  "item.zenless_craft_zero.molded_plating_agent": "可塑化助剤"
+  "item.zenless_craft_zero.ice": "氷",
+  "item.zenless_craft_zero.molded_plating_agent": "可塑化助剤",
+  "item.zenless_craft_zero.physical": "物理",
+  "item.zenless_craft_zero.wind": "風"
 }
